@@ -19,6 +19,7 @@ import {
   type Answers, type QuizLang, type QuizResult, type Rating, type RiasecType,
 } from '@/lib/riasec';
 import { btnBlue, btnWhite } from '@/lib/tanglaw-styles';
+import { Matanglawin } from '@/components/matanglawin';
 
 type Phase = 'loading' | 'intro' | 'question' | 'checkpoint' | 'results';
 
@@ -147,6 +148,7 @@ export function RiasecQuiz() {
   const [answers, setAnswers] = useState<Answers>({});
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<QuizResult | null>(null);
+  const [revealOnCompletion, setRevealOnCompletion] = useState(false);
   const [hasProgress, setHasProgress] = useState(false);
   const [armed, setArmed] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -179,6 +181,7 @@ export function RiasecQuiz() {
     if (next >= QUIZ_LENGTH) {
       const r = completeQuiz(current);
       setResult(r);
+      setRevealOnCompletion(true);
       setPhase('results');
       return;
     }
@@ -211,6 +214,7 @@ export function RiasecQuiz() {
 
   const startFresh = () => {
     clearQuiz();
+    setRevealOnCompletion(false);
     setAnswers({}); setIndex(0); setResult(null); setHasProgress(false); setArmed(false);
     setPhase('question');
   };
@@ -316,6 +320,8 @@ export function RiasecQuiz() {
               </div>
             ))}
           </dl>
+
+          <Matanglawin key={result.completedAt} result={result} lang={lang} autoReveal={revealOnCompletion} />
 
           <h2 className="mt-10 text-2xl font-black">{t.top3}</h2>
           <ol className="mt-4 space-y-3">

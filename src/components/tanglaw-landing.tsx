@@ -18,6 +18,7 @@ import { CAREERS, careerPay, careerTier, formatPeso } from '@/lib/careers';
 import { loadLang, loadResult, rankTypes, saveLang, type QuizResult } from '@/lib/riasec';
 import { btnBlue, btnWhite } from '@/lib/tanglaw-styles';
 import { TYPE_TEXT } from '@/components/riasec-quiz';
+import { Matanglawin } from '@/components/matanglawin';
 
 type Lang = 'en' | 'fil';
 type View = 'new' | 'done';
@@ -194,6 +195,12 @@ export function TanglawLanding() {
           </div>
         </div>
       </header>
+
+      {done && (
+        <section aria-label="maTANGLAWin" className="mx-auto max-w-6xl px-4">
+          <Matanglawin key={real ? result.completedAt : 'demo'} result={real ? result : null} lang={lang} demo={!real} />
+        </section>
+      )}
 
       {/* Hero */}
       <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-8 md:grid-cols-[1.1fr_1fr] md:py-14">

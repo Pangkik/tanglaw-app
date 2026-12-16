@@ -1,0 +1,12 @@
+.matanglawin-sky { background-color: var(--tg-bg); }
+@keyframes matanglawin-flight {
+  0% { transform: translateY(30%) scale(.12); }
+  85% { transform: translateY(-10%) scale(3.2); }
+  100% { transform: translateY(-110%) scale(4.6); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .matanglawin-flight { animation: matanglawin-flight 1.7s ease-in both; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .matanglawin-flight { animation: none; }
+}
