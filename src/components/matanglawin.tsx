@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useRef } from 'react';
+import { useEffect, useMemo, useState, useRef, type CSSProperties } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Img, careerIcon, TIER_NUM } from '@/components/tanglaw-ui';
@@ -51,6 +51,19 @@ function reducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+// Separate desktop slots keep the two industry clusters apart without changing phone coordinates.
+function desktopNodePosition(career: Career, index: number, featuredIndustry?: string) {
+  const isSEI = career.industry === 'sei';
+  const slots = isSEI
+    ? [[17,26],[49,26],[17,42],[49,42],[17,58],[49,58],[17,74],[49,74],[17,90]]
+    : [[80,26],[80,42],[80,58],[80,74],[80,90],[49,90],[49,10],[17,10],[80,10]];
+  const center = featuredIndustry === 'sei' ? [35,35] : [65,68];
+  const ordered = featuredIndustry ? slots.slice().sort((a,b) =>
+    Math.hypot(b[0]!-center[0]!,b[1]!-center[1]!) - Math.hypot(a[0]!-center[0]!,a[1]!-center[1]!)) : slots;
+  const [x,y] = ordered[index % ordered.length]!;
+  return {'--mw-desktop-x': `${x}%`, '--mw-desktop-y': `${y}%`} as CSSProperties;
+}
+
 function Pay({ career, lang }: { career: Career; lang: QuizLang }) {
   const p = careerPay(career);
   const t = COPY[lang];
@@ -70,6 +83,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
   const [stage, setStage] = useState<Stage>(() => autoReveal && !reducedMotion() ? 0 : 3);
   const [whole, setWhole] = useState(false);
   const [replay, setReplay] = useState(0);
+  const flightActive = open && stage < 2;
   
   const center = picks.length === 1 ? picks[0] : null;
   const mapJobs = landscapeSample(ordered, 9);
@@ -103,7 +117,18 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
     const timer = window.setTimeout(() => { setAnimateMap(!reducedMotion()); setStage(reducedMotion() ? 3 : 2); }, 300);
     return () => window.clearTimeout(timer);
   }, [open, fading, stage]);
-  useEffect(() => { if (open && stage < 2) videoRef.current?.play().catch(finishFlight); }, [open, replay]);
+  useEffect(() => {
+    if (!flightActive || reducedMotion()) return;
+    const video = videoRef.current;
+    if (!video) return;
+    let active = true;
+    const frame = window.requestAnimationFrame(() => {
+      if (!active || fadingRef.current) return;
+      video.src = '/awi-flight.mp4';
+      video.play().catch(() => { if (active) finishFlight(); });
+    });
+    return () => { active = false; window.cancelAnimationFrame(frame); };
+  }, [flightActive, replay]);
   useEffect(() => { if (open && stage === 3) resultRef.current?.focus({preventScroll:true}); }, [open, stage]);
   const start = () => { fadingRef.current = false; setFading(false); setAnimateMap(false); setWhole(false); setReplay((r) => r + 1); setStage(reducedMotion() ? 3 : 0); };
   const close = (value: boolean) => { setOpen(value); if (!value) { setStage(3); setAnimateMap(false); } };
@@ -138,15 +163,15 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
             <button type="button" onClick={start} aria-label={t.replay} title={t.replay} className={`${btnWhite} min-h-11 min-w-11 px-2 py-2 text-xl`}>↻</button>
           </header>
           <DialogDescription className="sr-only">{demo ? t.demoIntro : t.intro}</DialogDescription>
-          {stage < 2 && (
+          {flightActive && (
             <div key={replay} className={`mw-video ${fading ? 'mw-video-fading' : ''}`}>
-              <video ref={videoRef} src="/awi-flight.mp4" poster="/awi-flight-poster.jpg" autoPlay muted playsInline preload="auto" aria-hidden="true" onEnded={finishFlight} onError={finishFlight} />
+              <video ref={videoRef} poster="/awi-flight-poster.jpg" autoPlay muted playsInline preload="none" aria-hidden="true" onEnded={finishFlight} onError={finishFlight} />
               <button type="button" autoFocus onClick={finishFlight} className={`mw-skip ${btnWhite}`}>{t.skip}</button>
               <p className="mw-flight-copy" role="status">Awi · Handa na ang resulta mo!</p>
             </div>
           )}
           {(stage >= 2 || fading) && (
-            <>
+            <div className="mw-result-layout">
               <div className="mw-map-window"><div className={`mw-landscape ${!whole && center ? 'mw-focused' : ''} ${animateMap && !whole ? 'mw-arriving' : ''} ${center?.industry === 'sei' ? 'mw-focus-sei' : ''}`} aria-label={t.land}>
                 <svg viewBox="0 0 390 520" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
                   <path d="M25 75Q20 10 145 22T285 18Q388 28 376 143T365 310Q389 410 354 520H38Q15 440 27 320T25 75Z" fill="#f7f3e8" stroke="white" strokeWidth="5"/>
@@ -159,7 +184,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
                 </svg>
                 <span className="mw-sector mw-sei">SEMICONDUCTOR &amp; ELECTRONICS</span><span className="mw-sector mw-it">IT-BPM</span>
                 <span className="mw-soon mw-health">{lang==='fil'?'SOON · KALUSUGAN':'SOON · HEALTH'}</span><span className="mw-soon mw-build">{lang==='fil'?'SOON · KONSTRUKSYON':'SOON · CONSTRUCTION'}</span>
-                {mapJobs.filter(c=>c.id!==center?.id).map((c,i,arr)=>{const same=arr.filter(x=>x.industry===c.industry);const j=same.findIndex(x=>x.id===c.id);const isNear=c.industry===(center?.industry??'itbpm');const spots=isNear?[[48,54],[76,54],[85,70],[78,83],[48,83],[38,68],[64,43],[90,44]]:[[19,25],[39,17],[43,38],[16,42],[29,50],[52,24],[10,17],[54,45]];const xy=spots[j%spots.length]!;const pos=center?.industry==='sei'?[100-xy[0],100-xy[1]]:xy;return <Link key={c.id} to="/careers" search={{job:c.id}} onClick={()=>close(false)} aria-label={c.title} className="mw-job" style={{left:`${pos[0]}%`,top:`${pos[1]}%`}}><span className="mw-tile"><Img src={careerIcon(c)} className="h-8 w-8 object-contain"/><b className="mw-tier">{TIER_NUM[careerTier(c).tier]}</b></span><span className="mw-job-name">{c.title}</span></Link>})}
+                {mapJobs.filter(c=>c.id!==center?.id).map((c,i,arr)=>{const same=arr.filter(x=>x.industry===c.industry);const j=same.findIndex(x=>x.id===c.id);const isNear=c.industry===(center?.industry??'itbpm');const spots=isNear?[[48,54],[76,54],[85,70],[78,83],[48,83],[38,68],[64,43],[90,44]]:[[19,25],[39,17],[43,38],[16,42],[29,50],[52,24],[10,17],[54,45]];const xy=spots[j%spots.length]!;const pos=center?.industry==='sei'?[100-xy[0],100-xy[1]]:xy;return <Link key={c.id} to="/careers" search={{job:c.id}} onClick={()=>close(false)} aria-label={c.title} className="mw-job" style={{left:`${pos[0]}%`,top:`${pos[1]}%`, ...desktopNodePosition(c, j, center?.industry)}}><span className="mw-tile"><Img src={careerIcon(c)} className="h-8 w-8 object-contain"/><b className="mw-tier">{TIER_NUM[careerTier(c).tier]}</b></span><span className="mw-job-name">{c.title}</span></Link>})}
                 {center && !whole && <div className="mw-pick-effects" style={{left:`${mapCenter.x}%`,top:`${mapCenter.y}%`}} aria-hidden="true"><span className="mw-ripple"/><span className="mw-hawk-orbit"><svg className="mw-hawk" viewBox="0 0 64 35"><path fill="#4a5568" d="M32 12 L28 4 L32 0 L36 4 L36 12 Q47 2 64 8 L54 13 L61 17 L49 19 L54 23 L40 23 L37 29 L42 35 L32 31 L22 35 L27 29 L24 23 L10 23 L15 19 L3 17 L10 13 L0 8 Q17 2 28 12 Z"/></svg></span></div>}
                 {center && <Link to="/careers" search={{job:center.id}} onClick={()=>close(false)} aria-label={center.title} className="mw-job mw-pick" style={{left:`${mapCenter.x}%`,top:`${mapCenter.y}%`}}><span className="mw-tile"><Img src={careerIcon(center)} className="h-9 w-9 object-contain"/><b className="mw-tier">{TIER_NUM[careerTier(center).tier]}</b></span><span className="mw-job-name">{center.title}</span></Link>}
                 {!center && !whole && <div className="mw-neutral">{picks.length ? t.tied : t.noPick}</div>}
@@ -184,7 +209,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
                     </ul>
                   </details>
                 </section>
-            </>
+            </div>
           )}
         </div>
       </DialogContent>
