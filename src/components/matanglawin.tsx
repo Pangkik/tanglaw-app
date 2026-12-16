@@ -6,11 +6,13 @@ import { CAREERS, careerPay, careerTier, formatPeso, matchCareer, type Career } 
 import { careerLandscape, landscapeSample } from '@/lib/matanglawin';
 import type { QuizLang, QuizResult } from '@/lib/riasec';
 import { btnBlue, btnWhite } from '@/lib/tanglaw-styles';
-import eagleWave from '@/assets/eagle-wave.png';
-import eagleCheer from '@/assets/eagle-cheer.png';
+import awiHappy from '@/assets/awi/awi-avatar-happy.png';
+import awiSalute from '@/assets/awi/awi-pose-salute.jpg';
+import awiFlying from '@/assets/awi/awi-pose-flying.jpg';
+import awiLaughing from '@/assets/awi/awi-avatar-laughing.png';
 import './matanglawin.css';
 
-// The original eagle is a temporary art asset until Awi's approved poses are available.
+// Awi's supplied avatars and full-body poses are used throughout the reveal.
 const COPY = {
   en: {
     card: 'See your career landscape', demoCard: 'Preview the career map', demo: 'Demonstration only',
@@ -110,9 +112,9 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
     <Dialog open={open} onOpenChange={close}>
       <div className="tg-card mt-6 border-tg-gold p-4" style={{ borderBottomColor: 'var(--tg-gold-lip)' }}>
         <div className="flex items-center gap-3">
-          <Img src={eagleCheer} alt="" className="h-20 w-20 shrink-0 object-contain" />
+          <Img src={awiLaughing} alt="Awi, the lawin, laughing" className="h-20 w-20 shrink-0 rounded-2xl object-contain" />
           <div className="min-w-0">
-            <p className="text-xs font-black uppercase tracking-wide text-tg-blue">maTANGLAWin{demo ? ` · ${t.demo}` : ''}</p>
+            <p className="text-xs font-black uppercase tracking-wide text-tg-blue">Awi · maTANGLAWin{demo ? ` · ${t.demo}` : ''}</p>
             <h2 className="text-xl font-black">{demo ? t.demoCard : t.card}</h2>
             <p className="text-sm font-bold text-tg-muted">{demo ? t.demoIntro : t.intro}</p>
             {picks.length === 1 && <p className="mt-1 font-black">{picks[0]!.title}</p>}
@@ -134,7 +136,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
           <DialogDescription className="mb-3 text-sm text-tg-muted">{demo ? t.demoIntro : t.intro}</DialogDescription>
           {stage !== 3 && (
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setStage(3)} className={`${btnWhite} px-4 py-2`}>{t.skip}</button>
+              <button type="button" onClick={() => setStage(3)} className={`${btnWhite} gap-2 px-4 py-2`}><Img src={awiHappy} alt="" className="h-8 w-8 rounded-full object-contain" />{t.skip}</button>
             </div>
           )}
           {stage < 2 ? (
@@ -143,8 +145,8 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
                 <path d="M0 150Q70 20 145 120T300 90T400 70V220H0Z" fill="var(--tg-line)" />
                 <path d="M0 188Q90 90 190 170T400 115V220H0Z" fill="var(--tg-bg)" />
               </svg>
-              <p role="status" className="relative z-10 rounded-2xl border-2 border-tg-line bg-tg-card px-4 py-3 text-xl font-black text-tg-blue">{stage === 0 ? t.look : t.flight}</p>
-              <Img src={eagleWave} alt="" eager className={`relative mt-8 h-44 w-44 object-contain ${stage === 1 ? 'matanglawin-flight' : ''}`} />
+              <p role="status" className="relative z-10 rounded-2xl border-2 border-tg-line bg-tg-card px-4 py-3 text-xl font-black text-tg-blue"><span className="block text-xs">Awi</span>{stage === 0 ? t.look : t.flight}</p>
+              <img src={stage === 0 ? awiSalute : awiFlying} alt={stage === 0 ? "Awi looking into the distance" : "Awi flying with wings spread"} width={720} height={1280} draggable={false} className={`relative mt-5 h-[min(58vh,440px)] w-auto max-w-full rounded-2xl object-contain ${stage === 1 ? 'matanglawin-flight' : ''}`} />
             </div>
           ) : (
             <>
@@ -169,7 +171,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
               </div>
               {stage === 3 && (
                 <section className="tg-card mt-4 border-tg-gold p-4" style={{ borderBottomColor: 'var(--tg-gold-lip)' }}>
-                  <p className="text-2xl font-black text-tg-blue" role="status">{REVEAL}</p>
+                  <div className="flex items-center gap-3"><Img src={awiLaughing} alt="Awi, the lawin, laughing" className="h-16 w-16 shrink-0 rounded-2xl object-contain" /><div><p className="text-xs font-black text-tg-blue">Awi</p><p className="text-2xl font-black text-tg-blue" role="status">{REVEAL}</p></div></div>
                   <h3 className="mt-2 font-black">{demo ? t.demo : picks.length > 1 ? t.tied : picks.length === 1 ? t.match : t.noPick}</h3>
                   {picks.length === 0 && <p className="text-sm text-tg-muted">{t.noPickDesc}</p>}
                   <ul className="mt-2 space-y-2">
@@ -178,7 +180,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
                   <p className="mt-3 text-sm text-tg-muted">{t.note} {result && t.draft}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     <button type="button" onClick={() => setWhole((v) => !v)} className={`${btnWhite} px-3 py-2 text-sm`}>{whole ? t.focus : t.full}</button>
-                    <button type="button" onClick={start} className={`${btnWhite} px-3 py-2 text-sm`}>{t.replay}</button>
+                    <button type="button" onClick={start} className={`${btnWhite} gap-2 px-3 py-2 text-sm`}><Img src={awiHappy} alt="" className="h-8 w-8 rounded-full object-contain" />{t.replay}</button>
                     <Link to="/careers" onClick={() => close(false)} className={`${btnBlue} px-3 py-2 text-sm`}>{t.explorer}</Link>
                     <Link to="/" onClick={() => close(false)} className={`${btnWhite} px-3 py-2 text-sm`}>{t.back}</Link>
                   </div>

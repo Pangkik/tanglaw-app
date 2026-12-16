@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { Lock, Check, ChevronDown } from 'lucide-react';
-import eagleWave from '@/assets/eagle-wave.png';
-import eagleCheer from '@/assets/eagle-cheer.png';
+import awiHappy from '@/assets/awi/awi-avatar-happy.png';
+import awiLaughing from '@/assets/awi/awi-avatar-laughing.png';
 import icJeep from '@/assets/icon-jeepney.png';
 import icSalakot from '@/assets/icon-salakot.png';
 import icSun from '@/assets/icon-sun.png';
@@ -212,8 +212,9 @@ export function TanglawLanding() {
           <p className="mt-5 max-w-lg text-lg font-bold text-tg-muted">{t.sub}</p>
           {done ? (
             <div className="tg-card tg-in mt-6 flex gap-4 border-tg-gold p-4" style={{ borderBottomColor: 'var(--tg-gold-lip)' }}>
-              <Img src={eagleCheer} alt="Cheering eagle mascot" className="h-24 w-24 shrink-0 object-contain" />
+              <Img src={awiLaughing} alt="Awi, the lawin, laughing" className="h-24 w-24 shrink-0 object-contain" />
               <div className="min-w-0">
+                <p className="text-xs font-black text-tg-blue">Awi</p>
                 <p className="text-lg font-black">{real ? t.realWelcome : t.welcome}</p>
                 <div className="mt-2 flex flex-wrap gap-1.5">
                   {(real ? topTypes.map((k) => TYPE_TEXT[lang][k].name) : t.traits).map((r) => <span key={r} className="rounded-full border-2 border-tg-gold px-2.5 py-0.5 text-xs font-extrabold">{r}</span>)}
@@ -243,7 +244,7 @@ export function TanglawLanding() {
         </div>
 
         <div id="vibe" className="relative scroll-mt-28">
-          <Img src={eagleWave} alt="Waving Philippine Eagle mascot" className="absolute -top-14 right-2 hidden h-28 w-28 object-contain sm:block" />
+          <Img src={awiHappy} alt="Awi, the lawin" className="absolute -top-14 right-2 hidden h-28 w-28 object-contain sm:block" />
           <div className="tg-card relative p-5 sm:p-6">
             <h2 className="pr-24 text-2xl font-black">{t.vibeTitle}</h2>
             <p className="mt-1 font-bold text-tg-muted">{t.vibePrompt}</p>
@@ -281,7 +282,7 @@ export function TanglawLanding() {
           </div>
           <p className="mt-1 text-center font-bold text-tg-muted">{t.mapSub}</p>
           <div className="relative mt-10 flex flex-col items-center gap-6">
-            <Img src={done ? eagleCheer : eagleWave} alt="" className="absolute right-0 top-24 hidden h-36 w-36 object-contain md:block" />
+            <Img src={done ? awiLaughing : awiHappy} alt="Awi, the lawin" className="absolute right-0 top-24 hidden h-36 w-36 object-contain md:block" />
             {t.levels.map(([title, desc], i) => {
               const n = i + 1;
               const active = n === 1 && !done;

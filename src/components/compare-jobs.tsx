@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link, getRouteApi } from '@tanstack/react-router';
 import { ArrowLeft, Plus, X } from 'lucide-react';
-import eagleWave from '@/assets/eagle-wave.png';
-import eagleCheer from '@/assets/eagle-cheer.png';
+import awiHappy from '@/assets/awi/awi-avatar-happy.png';
+import awiLaughing from '@/assets/awi/awi-avatar-laughing.png';
 import icChest from '@/assets/icon-chest.png';
 import icSalakot from '@/assets/icon-salakot.png';
 import icKubo from '@/assets/icon-kubo.png';
@@ -174,9 +174,10 @@ export function CompareJobs() {
 
       <main id="main" className="mx-auto max-w-4xl px-4 pb-16 pt-6">
         <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
-          <Img src={list.length >= 2 ? eagleCheer : eagleWave} alt={list.length >= 2 ? 'Cheering Philippine Eagle mascot' : 'Waving Philippine Eagle mascot'} eager className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
+          <Img src={list.length >= 2 ? awiLaughing : awiHappy} alt={list.length >= 2 ? 'Awi, the lawin, laughing' : 'Awi, the lawin'} eager className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
           <div className="relative rounded-2xl border-2 border-tg-line bg-tg-card px-4 py-3">
             <span aria-hidden className="absolute -left-2 top-6 h-4 w-4 rotate-45 border-b-2 border-l-2 border-tg-line bg-tg-card" />
+            <p className="mb-1 text-xs font-black text-tg-blue">Awi</p>
             <p className="font-extrabold leading-snug">{list.length >= 2 ? t.helloReady : t.helloPick}</p>
           </div>
         </div>

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, getRouteApi } from '@tanstack/react-router';
 import { ArrowLeft, Check, Printer } from 'lucide-react';
-import eagleWave from '@/assets/eagle-wave.png';
-import eagleCheer from '@/assets/eagle-cheer.png';
+import awiHappy from '@/assets/awi/awi-avatar-happy.png';
+import awiLaughing from '@/assets/awi/awi-avatar-laughing.png';
 import icKubo from '@/assets/icon-kubo.png';
 import icTools from '@/assets/icon-tools.png';
 import icSalakot from '@/assets/icon-salakot.png';
@@ -305,10 +305,11 @@ export function PathwayPlanner() {
       <main id="main" className="mx-auto max-w-4xl px-4 pb-16 pt-6 print:p-0">
         <div className="print:hidden">
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
-            <Img src={plan ? eagleCheer : eagleWave} alt={plan ? 'Cheering Philippine Eagle mascot' : 'Waving Philippine Eagle mascot'} eager className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
+            <Img src={plan ? awiLaughing : awiHappy} alt={plan ? 'Awi, the lawin, laughing' : 'Awi, the lawin'} eager className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
             <div className="relative rounded-2xl border-2 border-tg-line bg-tg-card px-4 py-3">
               <span aria-hidden className="absolute -left-2 top-6 h-4 w-4 rotate-45 border-b-2 border-l-2 border-tg-line bg-tg-card" />
-              <p className="font-extrabold leading-snug">{plan && target ? t.helloReady(target.title, n) : t.helloPick}</p>
+              <p className="mb-1 text-xs font-black text-tg-blue">Awi</p>
+            <p className="font-extrabold leading-snug">{plan && target ? t.helloReady(target.title, n) : t.helloPick}</p>
             </div>
           </div>
 
@@ -468,7 +469,7 @@ export function PathwayPlanner() {
           {plan && (
             <div className="mt-10 rounded-2xl border-b-4 border-tg-blue-lip bg-tg-blue p-5 text-tg-white">
               <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
-                <Img src={eagleCheer} className="h-16 w-16 object-contain" />
+                <Img src={awiLaughing} className="h-16 w-16 object-contain" />
                 <div className="min-w-0">
                   <h2 className="text-xl font-black leading-tight">{t.doneTitle}</h2>
                   <p className="mt-1 text-sm font-bold opacity-90">{t.doneBody}</p>
