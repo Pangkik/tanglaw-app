@@ -149,7 +149,7 @@ function Bubble({ children, className = '' }: { children: ReactNode; className?:
 }
 
 export function RiasecQuiz() {
-  const [lang, setLangState] = useState<QuizLang>('en');
+  const [lang, setLangState] = useState<QuizLang>('fil');
   const [phase, setPhase] = useState<Phase>('loading');
   const [answers, setAnswers] = useState<Answers>({});
   const [index, setIndex] = useState(0);
@@ -210,7 +210,7 @@ export function RiasecQuiz() {
   useEffect(() => {
     if (phase !== 'question') return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
       const n = Number(e.key);
       if (n >= 1 && n <= 5) { e.preventDefault(); choose(n as Rating); }
     };
@@ -219,6 +219,8 @@ export function RiasecQuiz() {
   }, [phase, choose]);
 
   const startFresh = () => {
+    if (hasProgress && !window.confirm(lang === 'fil' ? 'Burahin ang dating sagot at magsimula muli?' : 'Clear saved answers and start again?')) return;
+    if (timer.current) window.clearTimeout(timer.current);
     clearQuiz();
     setRevealOnCompletion(false);
     setAnswers({}); setIndex(0); setResult(null); setHasProgress(false); setArmed(false);
@@ -464,11 +466,11 @@ export function RiasecQuiz() {
           <main id="main" className="mx-auto w-full max-w-xl flex-1 px-4 pb-32 pt-4">
             <p className="text-xs font-black uppercase tracking-wider text-tg-muted">{t.part(part)} · {t.qOf(index + 1)}</p>
             <p className="mt-1 text-xl font-black">{t.prompt}</p>
-            <div key={q.id} className="tg-in mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+            <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
               <Img src={awiHappy} alt="Awi, the lawin" eager className="h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24" />
               <Bubble className="mt-2">
                 <p className="mb-1 text-xs font-black text-tg-blue">Awi</p>
-                <h1 ref={headingRef} tabIndex={-1} id="q-statement" className="text-xl font-black leading-snug outline-hidden sm:text-2xl">{lang === 'fil' ? q.fil : q.en}</h1>
+                <h1 ref={headingRef} tabIndex={-1} id="q-statement" className="text-xl font-black leading-snug outline-hidden sm:text-2xl"><span key={q.id}>{lang === 'fil' ? q.fil : q.en}</span></h1>
               </Bubble>
             </div>
             <div role="group" aria-labelledby="q-statement" className="mt-6 grid gap-2.5">
@@ -493,7 +495,7 @@ export function RiasecQuiz() {
           <footer className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-tg-line bg-tg-card px-4 pt-3" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
             <div className="mx-auto grid max-w-xl grid-cols-2 gap-3">
               <button type="button" onClick={back} className={`${btnWhite} px-4 py-3`}>{t.prev}</button>
-              <button type="button" onClick={() => goTo(index + 1, answers)} disabled={current === undefined} className={`${btnBlue} px-4 py-3`}>{t.next}</button>
+              <button type="button" onClick={() => { if (timer.current) window.clearTimeout(timer.current); goTo(index + 1, answers); }} disabled={current === undefined} className={`${btnBlue} px-4 py-3`}>{t.next}</button>
             </div>
           </footer>
         </>

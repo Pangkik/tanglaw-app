@@ -28,11 +28,11 @@ export const CAREER_TEXT = {
     pilot: 'Pilot data: IT-BPM and Semiconductor & Electronics jobs from the DepEd PSCI paper and the Skills Taxonomy TOR.',
     tierAll: 'All jobs', allTiers: 'Tiers 1 to 3',
     tiers: {
-      ready: { short: 'SHS-Ready', name: 'Ready after Grade 12', desc: 'You can get this job with what you learn in Senior High.' },
+      ready: { short: 'SHS-Ready', name: 'Ready after Grade 12', desc: 'May be possible after Grade 12. Check actual employer requirements.' },
       bridge: { short: 'SHS-Plus-Bridge', name: 'After a short course', desc: 'Needs a short course first, such as a TESDA NC, a certificate or a bootcamp.' },
       post: { short: 'Postsecondary', name: 'College or more', desc: 'Needs a college degree, a license or several years of training.' },
     } as Record<Tier, { short: string; name: string; desc: string }>,
-    readiness: 'How ready you are', search: 'Search jobs or skills', searchPh: 'e.g. networking, circuit',
+    readiness: 'Suggested preparation', search: 'Search jobs or skills', searchPh: 'e.g. networking, circuit',
     strand: 'Your SHS strand', anyStrand: 'Any strand', industry: 'Industry', anyIndustry: 'Both industries',
     industries: { itbpm: 'IT-BPM', sei: 'Semiconductor & Electronics' } as Record<Industry, string>,
     sort: 'Sort by', sorts: { match: 'Best match for you', psci: 'Easiest to reach first', pay: 'Highest pay first' } as Record<SortKey, string>,
@@ -82,11 +82,11 @@ export const CAREER_TEXT = {
     pilot: 'Pilot data: mga trabaho sa IT-BPM at Semiconductor & Electronics mula sa PSCI paper ng DepEd at sa Skills Taxonomy TOR.',
     tierAll: 'Lahat ng trabaho', allTiers: 'Tier 1 hanggang 3',
     tiers: {
-      ready: { short: 'SHS-Ready', name: 'Handa pagkatapos ng Grade 12', desc: 'Makukuha mo ang trabahong ito gamit ang natutunan mo sa Senior High.' },
+      ready: { short: 'SHS-Ready', name: 'Handa pagkatapos ng Grade 12', desc: 'Maaaring pasukan pagkatapos ng Grade 12. Alamin ang aktuwal na kailangan ng employer.' },
       bridge: { short: 'SHS-Plus-Bridge', name: 'Pagkatapos ng maikling kurso', desc: 'Kailangan muna ng maikling kurso, gaya ng TESDA NC, certificate o bootcamp.' },
       post: { short: 'Postsecondary', name: 'College o higit pa', desc: 'Kailangan ng college degree, lisensya o ilang taon ng training.' },
     } as Record<Tier, { short: string; name: string; desc: string }>,
-    readiness: 'Gaano ka kahanda', search: 'Maghanap ng trabaho o skill', searchPh: 'hal. networking, circuit',
+    readiness: 'Mungkahing paghahanda', search: 'Maghanap ng trabaho o skill', searchPh: 'hal. networking, circuit',
     strand: 'SHS strand mo', anyStrand: 'Kahit anong strand', industry: 'Industriya', anyIndustry: 'Parehong industriya',
     industries: { itbpm: 'IT-BPM', sei: 'Semiconductor & Electronics' } as Record<Industry, string>,
     sort: 'Ayusin ayon sa', sorts: { match: 'Pinakabagay sa iyo', psci: 'Pinakamadaling abutin muna', pay: 'Pinakamataas na sahod muna' } as Record<SortKey, string>,
@@ -150,7 +150,7 @@ export function CareerExplorer() {
     q: rawSearch.q ?? '', sort: rawSearch.sort ?? 'match', job: rawSearch.job ?? '',
   };
   const navigate = route.useNavigate();
-  const [lang, setLangState] = useState<QuizLang>('en');
+  const [lang, setLangState] = useState<QuizLang>('fil');
   const [result, setResult] = useState<QuizResult | null>(null);
   const [shortlist, setShortlist] = useState<string[]>([]);
   const [status, setStatus] = useState('');
@@ -353,6 +353,7 @@ export function CareerExplorer() {
                       <Star className={`h-5 w-5 ${isSaved ? 'fill-tg-gold text-tg-gold-lip' : 'text-tg-muted'}`} strokeWidth={2.5} aria-hidden />
                     </button>
                   </div>
+                  {search.q.trim() && <div className="mt-2 flex flex-wrap gap-1 text-xs font-bold text-tg-blue">{c.title.toLowerCase().includes(search.q.trim().toLowerCase()) && <span className="rounded-lg border border-tg-line px-2 py-1">{lang === 'fil' ? 'Tugma sa pangalan ng trabaho' : 'Job title match'}</span>}{c.skills.filter(skill => skill.toLowerCase().includes(search.q.trim().toLowerCase())).map(skill => <span key={skill} className="rounded-lg border border-tg-line px-2 py-1">{lang === 'fil' ? 'Kasanayan' : 'Skill'}: {skill}</span>)}</div>}
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     <TierBadge tier={ct} label={t.tiers[ct].short} />
                     {complexityPill(c)}
@@ -400,7 +401,7 @@ export function CareerExplorer() {
         {/* Method */}
         <section aria-labelledby="how-h" className="mt-10">
           <h2 id="how-h" className="text-2xl font-black">{t.howTitle}</h2>
-          <div className="mt-4 grid gap-3 md:grid-cols-2">
+          <div className="mt-4 grid items-start gap-3 md:grid-cols-2">
             {t.how.map(([title, body]) => (
               <details key={title} className="tg-card group p-4">
                 <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg font-black focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tg-blue">

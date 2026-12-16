@@ -214,5 +214,6 @@ export function loadLang(): QuizLang | null {
 }
 
 export function saveLang(lang: QuizLang) {
+  if (typeof document !== 'undefined') document.documentElement.lang = lang;
   try { window.localStorage.setItem(STORAGE_KEYS.lang, lang); } catch { /* ignore */ }
 }

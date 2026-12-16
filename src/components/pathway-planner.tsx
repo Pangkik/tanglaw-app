@@ -143,7 +143,7 @@ function Milestone({ icon, kicker, title, last, highlight, children }: { icon: s
 export function PathwayPlanner() {
   const search = route.useSearch();
   const navigate = route.useNavigate();
-  const [lang, setLangState] = useState<QuizLang>('en');
+  const [lang, setLangState] = useState<QuizLang>('fil');
   const [result, setResult] = useState<QuizResult | null>(null);
   const [shortlist, setShortlist] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
@@ -195,11 +195,7 @@ export function PathwayPlanner() {
     void setSearch({ job: c.id });
     const p = buildPathway(c);
     setStatus(t.updated(c.title, p.steps.length + p.steps.filter((s) => s.training !== 'none').length + 2));
-    if (jump) {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      routeHeading.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      routeHeading.current?.focus({ preventScroll: true });
-    }
+    if (jump) routeHeading.current?.focus({ preventScroll: true });
   };
 
   const payText = (c: Career) => {

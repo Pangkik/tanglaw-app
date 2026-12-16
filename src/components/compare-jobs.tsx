@@ -117,7 +117,7 @@ function JobRow({ i, c, children }: { i: number; c: Career; children: ReactNode 
 export function CompareJobs() {
   const search = route.useSearch();
   const navigate = route.useNavigate();
-  const [lang, setLangState] = useState<QuizLang>('en');
+  const [lang, setLangState] = useState<QuizLang>('fil');
   const [result, setResult] = useState<QuizResult | null>(null);
   const [shortlist, setShortlist] = useState<string[]>([]);
   const t = T[lang];
