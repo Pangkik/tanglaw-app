@@ -138,13 +138,14 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
             <button type="button" onClick={start} aria-label={t.replay} title={t.replay} className={`${btnWhite} min-h-11 min-w-11 px-2 py-2 text-xl`}>↻</button>
           </header>
           <DialogDescription className="sr-only">{demo ? t.demoIntro : t.intro}</DialogDescription>
-          {stage < 2 ? (
+          {stage < 2 && (
             <div key={replay} className={`mw-video ${fading ? 'mw-video-fading' : ''}`}>
-              <video ref={videoRef} src="/awi-flight.mp4" autoPlay muted playsInline preload="auto" aria-hidden="true" onEnded={finishFlight} onError={finishFlight} />
+              <video ref={videoRef} src="/awi-flight.mp4" poster="/awi-flight-poster.jpg" autoPlay muted playsInline preload="auto" aria-hidden="true" onEnded={finishFlight} onError={finishFlight} />
               <button type="button" autoFocus onClick={finishFlight} className={`mw-skip ${btnWhite}`}>{t.skip}</button>
               <p className="mw-flight-copy" role="status">Awi · Handa na ang resulta mo!</p>
             </div>
-          ) : (
+          )}
+          {(stage >= 2 || fading) && (
             <>
               <div className="mw-map-window"><div className={`mw-landscape ${!whole && center ? 'mw-focused' : ''} ${animateMap && !whole ? 'mw-arriving' : ''} ${center?.industry === 'sei' ? 'mw-focus-sei' : ''}`} aria-label={t.land}>
                 <svg viewBox="0 0 390 520" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
