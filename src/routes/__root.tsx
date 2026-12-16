@@ -2,7 +2,7 @@ import { Outlet, Link, createRootRoute, HeadContent, Scripts } from "@tanstack/r
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/sonner";
 import appCss from "../styles.css?url";
-import eagleWave from '@/assets/eagle-wave.png';
+import eagleWave from '@/assets/awi/awi-avatar-happy.png';
 
 const queryClient = new QueryClient();
 
@@ -11,7 +11,7 @@ function NotFoundComponent() {
     <main className="flex min-h-dvh items-center justify-center bg-tg-bg px-4 py-10 font-tg text-tg-ink">
       <div className="tg-card w-full max-w-md p-8 text-center">
         <img src="/favicon.png" alt="Philippine Qualifications Framework" className="mx-auto h-12 w-12 object-contain" />
-        <img src={eagleWave} alt="Waving Philippine Eagle mascot" className="mx-auto mt-3 h-32 w-32 object-contain" />
+        <img src={eagleWave} alt="Awi, the lawin" className="mx-auto mt-3 h-32 w-32 object-contain" />
         <p className="mt-2 text-sm font-black uppercase tracking-[0.18em] text-tg-blue">404 · Wrong trail</p>
         <h1 className="mt-2 text-3xl font-black">This page is off the quest map.</h1>
         <p className="mt-3 text-sm leading-relaxed text-tg-muted">The page may have moved, or the link may be incomplete.</p>
@@ -51,7 +51,7 @@ export const Route = createRootRoute({
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="fil" data-theme="light">
       <head>
         <HeadContent />
       </head>

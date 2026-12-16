@@ -1,8 +1,13 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowLeft, ChevronDown, X } from 'lucide-react';
-import eagleWave from '@/assets/eagle-wave.png';
-import eagleCheer from '@/assets/eagle-cheer.png';
+import awiHappy from '@/assets/awi/awi-avatar-happy.png';
+import awiLaughing from '@/assets/awi/awi-avatar-laughing.png';
+import awiFace1 from '@/assets/faces/awi-face-1-strongly-disagree.png';
+import awiFace2 from '@/assets/faces/awi-face-2-disagree.png';
+import awiFace3 from '@/assets/faces/awi-face-3-not-sure.png';
+import awiFace4 from '@/assets/faces/awi-face-4-agree.png';
+import awiFace5 from '@/assets/faces/awi-face-5-strongly-agree.png';
 import icTools from '@/assets/icon-tools.png';
 import icMagnifier from '@/assets/icon-magnifier.png';
 import icBrush from '@/assets/icon-brush.png';
@@ -19,11 +24,13 @@ import {
   type Answers, type QuizLang, type QuizResult, type Rating, type RiasecType,
 } from '@/lib/riasec';
 import { btnBlue, btnWhite } from '@/lib/tanglaw-styles';
+import { Matanglawin } from '@/components/matanglawin';
 
 type Phase = 'loading' | 'intro' | 'question' | 'checkpoint' | 'results';
 
 const CHECKPOINTS = [10, 20];
 const QUIZ_XP = 100;
+const AWI_RATING_FACES = [awiFace1, awiFace2, awiFace3, awiFace4, awiFace5] as const;
 
 export const TYPE_ICONS: Record<RiasecType, string> = {
   R: icTools, I: icMagnifier, A: icBrush, S: icHands, E: icSariSari, C: icClipboard,
@@ -142,11 +149,12 @@ function Bubble({ children, className = '' }: { children: ReactNode; className?:
 }
 
 export function RiasecQuiz() {
-  const [lang, setLangState] = useState<QuizLang>('en');
+  const [lang, setLangState] = useState<QuizLang>('fil');
   const [phase, setPhase] = useState<Phase>('loading');
   const [answers, setAnswers] = useState<Answers>({});
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<QuizResult | null>(null);
+  const [revealOnCompletion, setRevealOnCompletion] = useState(false);
   const [hasProgress, setHasProgress] = useState(false);
   const [armed, setArmed] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -179,6 +187,7 @@ export function RiasecQuiz() {
     if (next >= QUIZ_LENGTH) {
       const r = completeQuiz(current);
       setResult(r);
+      setRevealOnCompletion(true);
       setPhase('results');
       return;
     }
@@ -201,7 +210,7 @@ export function RiasecQuiz() {
   useEffect(() => {
     if (phase !== 'question') return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.altKey || e.ctrlKey || e.metaKey || e.repeat) return;
       const n = Number(e.key);
       if (n >= 1 && n <= 5) { e.preventDefault(); choose(n as Rating); }
     };
@@ -210,7 +219,10 @@ export function RiasecQuiz() {
   }, [phase, choose]);
 
   const startFresh = () => {
+    if (hasProgress && !window.confirm(lang === 'fil' ? 'Burahin ang dating sagot at magsimula muli?' : 'Clear saved answers and start again?')) return;
+    if (timer.current) window.clearTimeout(timer.current);
     clearQuiz();
+    setRevealOnCompletion(false);
     setAnswers({}); setIndex(0); setResult(null); setHasProgress(false); setArmed(false);
     setPhase('question');
   };
@@ -241,7 +253,7 @@ export function RiasecQuiz() {
       <div className="min-h-screen bg-tg-card font-tg text-tg-ink">
         {pageHeader}
         <main className="mx-auto flex max-w-xl flex-col items-center px-4 py-16" aria-busy="true">
-          <Img src={eagleWave} alt="" eager className="h-28 w-28 object-contain" />
+          <Img src={awiHappy} alt="" eager className="h-28 w-28 object-contain" />
           <div className="mt-6 h-4 w-48 rounded-full bg-tg-line" />
         </main>
       </div>
@@ -256,8 +268,8 @@ export function RiasecQuiz() {
         {pageHeader}
         <main id="main" className="mx-auto max-w-xl px-4 pb-16 pt-8">
           <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
-            <Img src={eagleWave} alt="Waving Philippine Eagle mascot" eager className="h-24 w-24 object-contain sm:h-28 sm:w-28" />
-            <Bubble><p className="font-extrabold leading-snug">{t.hello}</p></Bubble>
+            <Img src={awiHappy} alt="Awi, the lawin" eager className="h-24 w-24 object-contain sm:h-28 sm:w-28" />
+            <Bubble><p className="mb-1 text-xs font-black text-tg-blue">Awi</p><p className="font-extrabold leading-snug">{t.hello}</p></Bubble>
           </div>
           <p className="mt-8 text-xs font-black uppercase tracking-wider text-tg-muted">{t.level}</p>
           <h1 className="mt-1 text-4xl font-black text-tg-blue">{t.introTitle}</h1>
@@ -299,7 +311,7 @@ export function RiasecQuiz() {
         {pageHeader}
         <main id="main" className="mx-auto max-w-2xl px-4 pb-16 pt-8">
           <div className="flex flex-col items-center text-center">
-            <Img src={eagleCheer} alt="Cheering Philippine Eagle mascot" eager className="tg-in h-36 w-36 object-contain" />
+            <Img src={awiLaughing} alt="Awi, the lawin, laughing" eager className="tg-in h-36 w-36 object-contain" />
             <h1 ref={headingRef} tabIndex={-1} className="mt-2 text-3xl font-black text-tg-gold-lip outline-hidden sm:text-4xl">{t.doneTitle}</h1>
             <p className="mt-1 text-lg font-bold text-tg-muted">{t.doneSub}</p>
           </div>
@@ -316,6 +328,8 @@ export function RiasecQuiz() {
               </div>
             ))}
           </dl>
+
+          <Matanglawin key={result.completedAt} result={result} lang={lang} autoReveal={revealOnCompletion} />
 
           <h2 className="mt-10 text-2xl font-black">{t.top3}</h2>
           <ol className="mt-4 space-y-3">
@@ -434,7 +448,7 @@ export function RiasecQuiz() {
 
       {phase === 'checkpoint' ? (
         <main id="main" className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 py-10 text-center">
-          <Img src={eagleCheer} alt="Cheering Philippine Eagle mascot" eager className="tg-in h-40 w-40 object-contain" />
+          <Img src={awiLaughing} alt="Awi, the lawin, laughing" eager className="tg-in h-40 w-40 object-contain" />
           <h1 ref={headingRef} tabIndex={-1} className="mt-4 text-3xl font-black text-tg-blue outline-hidden">{t.cpTitle(index / 10)}</h1>
           <p className="mt-2 max-w-md text-lg font-bold text-tg-muted">{t.cpBody(index)}</p>
           <div className="mt-6 flex items-center gap-2" aria-hidden>
@@ -452,10 +466,11 @@ export function RiasecQuiz() {
           <main id="main" className="mx-auto w-full max-w-xl flex-1 px-4 pb-32 pt-4">
             <p className="text-xs font-black uppercase tracking-wider text-tg-muted">{t.part(part)} · {t.qOf(index + 1)}</p>
             <p className="mt-1 text-xl font-black">{t.prompt}</p>
-            <div key={q.id} className="tg-in mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
-              <Img src={eagleWave} alt="" eager className="h-20 w-20 object-contain sm:h-24 sm:w-24" />
+            <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] items-start gap-3">
+              <Img src={awiHappy} alt="Awi, the lawin" eager className="h-20 w-20 rounded-2xl object-contain sm:h-24 sm:w-24" />
               <Bubble className="mt-2">
-                <h1 ref={headingRef} tabIndex={-1} id="q-statement" className="text-xl font-black leading-snug outline-hidden sm:text-2xl">{lang === 'fil' ? q.fil : q.en}</h1>
+                <p className="mb-1 text-xs font-black text-tg-blue">Awi</p>
+                <h1 ref={headingRef} tabIndex={-1} id="q-statement" className="text-xl font-black leading-snug outline-hidden sm:text-2xl"><span key={q.id}>{lang === 'fil' ? q.fil : q.en}</span></h1>
               </Bubble>
             </div>
             <div role="group" aria-labelledby="q-statement" className="mt-6 grid gap-2.5">
@@ -468,10 +483,8 @@ export function RiasecQuiz() {
                     style={{ borderBottomColor: selected ? 'var(--tg-blue-lip)' : 'var(--tg-lip)' }}>
                     <span className={`grid h-8 w-8 place-items-center rounded-lg border-2 text-sm font-black ${selected ? 'border-tg-blue bg-tg-blue text-tg-white' : 'border-tg-line text-tg-muted'}`} aria-hidden>{value}</span>
                     <span className="min-w-0">{label}</span>
-                    <span className="flex items-end gap-0.5" aria-hidden>
-                      {[1, 2, 3, 4, 5].map((b) => (
-                        <span key={b} className={`w-1.5 rounded-sm ${b <= value ? (selected ? 'bg-tg-blue' : 'bg-tg-lip') : 'bg-tg-line'}`} style={{ height: `${6 + b * 3}px` }} />
-                      ))}
+                    <span className="grid h-14 w-14 shrink-0 place-items-center" aria-hidden>
+                      <img src={AWI_RATING_FACES[i]} alt="" width={56} height={56} draggable={false} className={`h-12 w-12 object-contain motion-safe:transition-transform ${selected ? 'scale-110' : ''}`} />
                     </span>
                   </button>
                 );
@@ -482,7 +495,7 @@ export function RiasecQuiz() {
           <footer className="fixed inset-x-0 bottom-0 z-40 border-t-2 border-tg-line bg-tg-card px-4 pt-3" style={{ paddingBottom: 'max(0.75rem, env(safe-area-inset-bottom))' }}>
             <div className="mx-auto grid max-w-xl grid-cols-2 gap-3">
               <button type="button" onClick={back} className={`${btnWhite} px-4 py-3`}>{t.prev}</button>
-              <button type="button" onClick={() => goTo(index + 1, answers)} disabled={current === undefined} className={`${btnBlue} px-4 py-3`}>{t.next}</button>
+              <button type="button" onClick={() => { if (timer.current) window.clearTimeout(timer.current); goTo(index + 1, answers); }} disabled={current === undefined} className={`${btnBlue} px-4 py-3`}>{t.next}</button>
             </div>
           </footer>
         </>
