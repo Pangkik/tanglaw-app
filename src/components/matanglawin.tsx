@@ -1,14 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, useRef } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Img, careerIcon, TIER_NUM } from '@/components/tanglaw-ui';
-import { CAREERS, careerPay, careerTier, formatPeso, matchCareer, type Career } from '@/lib/careers';
+import { CAREERS, careerPay, careerTier, formatPeso, type Career } from '@/lib/careers';
 import { careerLandscape, landscapeSample } from '@/lib/matanglawin';
 import { rankTypes, type QuizLang, type QuizResult } from '@/lib/riasec';
 import { btnBlue, btnWhite } from '@/lib/tanglaw-styles';
 import awiHappy from '@/assets/awi/awi-avatar-happy.png';
-import awiSalute from '@/assets/awi/awi-pose-salute.jpg';
-import awiFlying from '@/assets/awi/awi-pose-flying.jpg';
 import awiLaughing from '@/assets/awi/awi-avatar-laughing.png';
 import './matanglawin.css';
 
@@ -61,23 +59,6 @@ function Pay({ career, lang }: { career: Career; lang: QuizLang }) {
   return <p className="text-sm font-bold">{formatPeso(p.amount)}{lang === 'fil' ? '/buwan' : '/mo'} <span className="block font-normal text-tg-muted">{p.kind === 'exact' ? t.exact : t.band}</span></p>;
 }
 
-function JobTile({ career, lang, result, featured }: { career: Career; lang: QuizLang; result: QuizResult | null; featured: boolean }) {
-  const t = COPY[lang];
-  const tier = careerTier(career);
-  const match = result ? matchCareer(result.scores, career) : null;
-  return (
-    <Link to="/careers" search={{ job: career.id }} className={`tg-card flex min-h-24 min-w-0 flex-col items-center gap-1 p-2 text-center text-tg-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tg-blue ${featured ? 'border-tg-gold' : ''}`} aria-label={career.title}>
-      <div className="relative">
-        <Img src={careerIcon(career)} className="h-12 w-12 object-contain" />
-        <span className="absolute -bottom-1 -right-2 rounded-full border-2 border-tg-card bg-tg-blue px-1.5 text-xs font-black text-tg-white">{TIER_NUM[tier.tier]}</span>
-      </div>
-      <span className="break-words text-xs font-black leading-snug">{career.title}</span>
-      <span className="text-xs text-tg-muted">{t.prep} {TIER_NUM[tier.tier]}{tier.basis === 'pqf' ? ` · ${t.provisional}` : ''}</span>
-      {match && <span className="text-xs font-bold text-tg-blue">{t.matches[match.level]}</span>}
-    </Link>
-  );
-}
-
 export function Matanglawin({ result, lang, demo = false, autoReveal = false }: {
   result: QuizResult | null; lang: QuizLang; demo?: boolean; autoReveal?: boolean;
 }) {
@@ -90,10 +71,13 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
   const [stage, setStage] = useState<Stage>(() => autoReveal && !reducedMotion() ? 0 : 3);
   const [whole, setWhole] = useState(false);
   const [replay, setReplay] = useState(0);
-  const visible = whole ? ordered : landscapeSample(ordered);
   const pickIds = new Set(picks.map((p) => p.id));
-  const orbit = ordered.filter(c => !pickIds.has(c.id)).slice(0, 8);
   const center = picks.length === 1 ? picks[0] : null;
+  const mapJobs = landscapeSample(ordered, 9);
+  const mapCenter = center?.industry === 'sei' ? {x:35,y:35} : {x:65,y:68};
+  const shownJobs = whole ? ordered : mapJobs;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const resultRef = useRef<HTMLHeadingElement>(null);
   const interestNames = lang === 'fil' ? {R:'Praktikal',I:'Mapanuri',A:'Malikhain',S:'Matulungin',E:'Mapagpasimula',C:'Organisado'} : {R:'Realistic',I:'Investigative',A:'Artistic',S:'Social',E:'Enterprising',C:'Conventional'};
 
   useEffect(() => {
@@ -102,11 +86,11 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
     if (query.matches) { setStage(3); return; }
     const stop = () => { if (query.matches) setStage(3); };
     query.addEventListener('change', stop);
-    const durations = [1800, 1700, 4500] as const;
-    const timer = window.setTimeout(() => setStage((s) => s === 3 ? 3 : (s + 1) as Stage), durations[stage]);
+    const timer = window.setTimeout(() => setStage(stage === 2 ? 3 : 2), stage === 2 ? 2800 : 14000);
     return () => { window.clearTimeout(timer); query.removeEventListener('change', stop); };
   }, [open, stage, replay]);
 
+  useEffect(() => { if (open && stage === 3) resultRef.current?.focus({preventScroll:true}); }, [open, stage]);
   const start = () => { setWhole(false); setReplay((r) => r + 1); setStage(reducedMotion() ? 3 : 0); };
   const close = (value: boolean) => { setOpen(value); if (!value) setStage(3); };
   if (!result && !demo) return null;
@@ -131,74 +115,61 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
         </div>
       </div>
       <DialogContent className="h-[100dvh] max-h-[100dvh] w-screen max-w-none gap-0 overflow-y-auto rounded-none border-0 bg-tg-bg p-0 font-tg text-tg-ink motion-reduce:animate-none">
-        <div className="mx-auto w-full max-w-3xl px-4 pb-8 pt-3">
-          <header className="flex min-h-12 flex-wrap items-center gap-2 pr-10">
-            <button type="button" onClick={() => close(false)} aria-label={t.back} className="min-h-11 min-w-11 rounded-xl border-2 border-tg-line font-black text-tg-blue">←</button>
+        <div className="mw-shell mx-auto w-full max-w-md">
+          <header className="mw-header flex min-h-12 items-center gap-2">
+            <button type="button" onClick={() => close(false)} aria-label={lang === 'fil' ? 'Bumalik' : 'Back'} className="min-h-11 min-w-11 rounded-xl border-2 border-tg-line font-black text-tg-blue">←</button>
             <img src="/favicon.png" alt="PQF" width={40} height={40} className="h-10 w-10" />
-            <DialogTitle className="mr-auto text-lg font-black text-tg-blue">maTANGLAWin</DialogTitle>
+            <DialogTitle className="mr-auto text-lg font-black text-tg-blue whitespace-nowrap">maTANGLAWin</DialogTitle>
             {result && <span className="rounded-full border-2 border-tg-gold px-2 py-1 text-xs font-black">+100 XP</span>}
-            <button type="button" onClick={start} className={`${btnWhite} px-2 py-2 text-xs`}>{t.replay}</button>
+            <button type="button" onClick={start} aria-label={t.replay} title={t.replay} className={`${btnWhite} min-h-11 min-w-11 px-2 py-2 text-xl`}>↻</button>
           </header>
-          <DialogDescription className="mb-3 text-sm text-tg-muted">{demo ? t.demoIntro : t.intro}</DialogDescription>
+          <DialogDescription className="sr-only">{demo ? t.demoIntro : t.intro}</DialogDescription>
           {stage !== 3 && (
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setStage(3)} className={`${btnWhite} gap-2 px-4 py-2`}><Img src={awiHappy} alt="" className="h-8 w-8 rounded-full object-contain" />{t.skip}</button>
             </div>
           )}
           {stage < 2 ? (
-            <div key={`${replay}-${stage}`} className="matanglawin-sky relative mt-3 flex min-h-[58vh] flex-col items-center justify-center overflow-hidden rounded-3xl border-2 border-tg-line bg-tg-card p-6 text-center">
-              <svg viewBox="0 0 400 220" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 w-full" aria-hidden="true">
-                <path d="M0 150Q70 20 145 120T300 90T400 70V220H0Z" fill="var(--tg-line)" />
-                <path d="M0 188Q90 90 190 170T400 115V220H0Z" fill="var(--tg-bg)" />
-              </svg>
-              <p role="status" className="relative z-10 rounded-2xl border-2 border-tg-line bg-tg-card px-4 py-3 text-xl font-black text-tg-blue"><span className="block text-xs">Awi</span>{stage === 0 ? t.look : t.flight}</p>
-              <img src={stage === 0 ? awiSalute : awiFlying} alt={stage === 0 ? "Awi looking into the distance" : "Awi flying with wings spread"} width={720} height={1280} draggable={false} className={`relative mt-5 h-[min(58vh,440px)] w-auto max-w-full rounded-2xl object-contain ${stage === 1 ? 'matanglawin-flight' : ''}`} />
+            <div key={replay} className="mw-video">
+              <video ref={videoRef} src="/awi-flight.mp4" autoPlay muted playsInline preload="auto" aria-hidden="true" onEnded={() => setStage(2)} onError={() => setStage(2)} />
+              <p className="mw-flight-copy" role="status">Awi · Handa na ang resulta mo!</p>
             </div>
           ) : (
             <>
-              {!whole && center ? <div className="mw-landscape relative mt-3 mx-auto w-full max-w-md" aria-label={t.land}>
-                <svg viewBox="0 0 360 360" className="absolute inset-0 h-full w-full" aria-hidden="true"><path d="M12 90Q42 12 141 28T299 38Q365 96 338 180T307 301Q235 350 147 331T26 270Q-6 210 12 90Z" fill="#f7f3e8" stroke="#cad5e2" strokeWidth="2"/><circle cx="180" cy="180" r="145" fill="none" stroke="#946323" strokeWidth="2" strokeDasharray="6 7"/><circle cx="180" cy="180" r="97" fill="none" stroke="#f4b41a" strokeWidth="5"/><circle cx="180" cy="180" r="54" fill="#fff4cf" stroke="#914600" strokeWidth="4"/></svg>
-                {orbit.map((c,i) => {const a = i * Math.PI * 2 / orbit.length - Math.PI/2; return <Link key={c.id} to="/careers" search={{job:c.id}} onClick={() => close(false)} title={c.title} aria-label={c.title} className="mw-orbit tg-card absolute grid min-h-11 min-w-11 place-items-center rounded-xl bg-tg-card" style={{left:`${50+36*Math.cos(a)}%`,top:`${50+36*Math.sin(a)}%`}}><Img src={careerIcon(c)} className="h-9 w-9 object-contain"/><span className="absolute -right-1 -bottom-1 rounded-full bg-tg-blue px-1.5 text-xs font-black text-white">{TIER_NUM[careerTier(c).tier]}</span></Link>})}
-                <Link to="/careers" search={{job:center.id}} onClick={() => close(false)} aria-label={center.title} className="mw-orbit tg-card absolute left-1/2 top-1/2 grid h-20 w-20 place-items-center border-tg-gold bg-tg-card"><Img src={careerIcon(center)} className="h-14 w-14 object-contain"/></Link>
-              </div> : <div className="relative mt-3 overflow-hidden rounded-3xl border-2 border-tg-blue bg-tg-bg p-3 sm:p-5">
-                <svg viewBox="0 0 400 260" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-                  <path d="M28 55Q53 8 122 22T212 32Q249 5 323 36T375 117Q390 160 344 202T223 239Q177 248 131 222T51 198Q10 173 29 125T28 55Z" fill="var(--tg-card)" stroke="var(--tg-line)" strokeWidth="3" />
+              <div className={`mw-landscape ${stage === 2 ? 'mw-arriving' : ''}`} aria-label={t.land}>
+                <svg viewBox="0 0 390 520" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden="true">
+                  <path d="M25 75Q20 10 145 22T285 18Q388 28 376 143T365 310Q389 410 354 520H38Q15 440 27 320T25 75Z" fill="#f7f3e8" stroke="white" strokeWidth="5"/>
+                  <path d="M46 112Q100 92 215 114L222 251Q142 286 52 244Z" fill="#fff0d9"/>
+                  <path d="M175 263Q255 204 357 246L352 470Q264 500 179 454Z" fill="#e3ecf7"/>
+                  <path d="M107 108Q149 174 128 265T113 520" fill="none" stroke="#9ac4ef" strokeWidth="6"/>
+                  <path d="M145 145Q159 212 222 300T205 520M70 207L140 155M210 374L340 292" fill="none" stroke="white" strokeWidth="5"/>
+                  <g fill="white"><circle cx="299" cy="54" r="28"/><circle cx="329" cy="77" r="32"/><circle cx="278" cy="80" r="27"/><circle cx="66" cy="356" r="28"/><circle cx="92" cy="380" r="32"/><circle cx="64" cy="408" r="25"/></g>
+                  {!whole && <g className="mw-rings" transform={`translate(${mapCenter.x*3.9} ${mapCenter.y*5.2})`}><ellipse rx="82" ry="83" fill="#d8dce5" fillOpacity=".5" stroke="#0131a5" strokeWidth="2" strokeDasharray="5 4"/><circle r="56" fill="none" stroke="#f49f1e" strokeWidth="3"/><circle r="31" fill="#fff1dc" stroke="#914600" strokeWidth="4"/></g>}
                 </svg>
-                <div className="relative">
-                  <p className="mb-3 text-center text-lg font-black text-tg-blue">{t.land}</p>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    {(['itbpm', 'sei'] as const).map((industry) => (
-                      <section key={industry} className="rounded-2xl border-2 border-tg-line bg-tg-card/80 p-2">
-                        <h3 className="mb-2 text-center text-sm font-black text-tg-blue">{industry === 'itbpm' ? 'IT-BPM' : 'Semiconductor & Electronics'}</h3>
-                        <div className="grid grid-cols-2 gap-2">
-                          {visible.filter((c) => c.industry === industry).map((c) => <JobTile key={c.id} career={c} lang={lang} result={result} featured={stage === 3 && pickIds.has(c.id)} />)}
-                        </div>
-                      </section>
-                    ))}
-                  </div>
-                  <p className="mt-3 text-center text-xs font-bold text-tg-muted">{t.other}</p>
-                </div>
-              </div>}
+                <span className="mw-sector mw-sei">SEMICONDUCTOR &amp; ELECTRONICS</span><span className="mw-sector mw-it">IT-BPM</span>
+                <span className="mw-soon mw-health">{lang==='fil'?'SOON · KALUSUGAN':'SOON · HEALTH'}</span><span className="mw-soon mw-build">{lang==='fil'?'SOON · KONSTRUKSYON':'SOON · CONSTRUCTION'}</span>
+                {mapJobs.filter(c=>c.id!==center?.id).map((c,i,arr)=>{const same=arr.filter(x=>x.industry===c.industry);const j=same.findIndex(x=>x.id===c.id);const isNear=c.industry===(center?.industry??'itbpm');const spots=isNear?[[48,54],[76,54],[85,70],[78,83],[48,83],[38,68],[64,43],[90,44]]:[[19,25],[39,17],[43,38],[16,42],[29,50],[52,24],[10,17],[54,45]];const xy=spots[j%spots.length]!;const pos=center?.industry==='sei'?[100-xy[0],100-xy[1]]:xy;return <Link key={c.id} to="/careers" search={{job:c.id}} onClick={()=>close(false)} aria-label={c.title} className="mw-job" style={{left:`${pos[0]}%`,top:`${pos[1]}%`}}><span className="mw-tile"><Img src={careerIcon(c)} className="h-8 w-8 object-contain"/><b className="mw-tier">{TIER_NUM[careerTier(c).tier]}</b></span><span className="mw-job-name">{c.title}</span></Link>})}
+                {center && <Link to="/careers" search={{job:center.id}} onClick={()=>close(false)} aria-label={center.title} className="mw-job mw-pick" style={{left:`${mapCenter.x}%`,top:`${mapCenter.y}%`}}><span className="mw-tile"><Img src={careerIcon(center)} className="h-9 w-9 object-contain"/><b className="mw-tier">{TIER_NUM[careerTier(center).tier]}</b></span><span className="mw-job-name">{center.title}</span></Link>}
+                {!center && !whole && <div className="mw-neutral">{picks.length ? t.tied : t.noPick}</div>}
+              </div>
               {stage === 3 && (
-                <section className="tg-card mt-4 border-tg-gold p-4" style={{ borderBottomColor: 'var(--tg-gold-lip)' }}>
-                  <div className="flex items-center gap-3"><Img src={awiLaughing} alt="Awi, the lawin, laughing" className="h-16 w-16 shrink-0 rounded-2xl object-contain" /><div><p className="text-xs font-black text-tg-blue">Awi</p><p className="text-2xl font-black text-tg-blue" role="status">{REVEAL}</p></div></div>
+                <section className="mw-sheet">
+                  <div className="flex items-center gap-3"><Img src={awiLaughing} alt="Awi, the lawin, laughing" className="h-14 w-14 shrink-0 rounded-full border-2 border-tg-gold object-contain" /><div><p className="text-xs font-black text-tg-blue">Awi</p><h2 ref={resultRef} tabIndex={-1} className="text-xl font-black text-tg-ink" role="status">{REVEAL}</h2></div></div>
                   {result && <div className="mt-3 flex flex-wrap gap-2">{rankTypes(result.scores).slice(0,3).map(k => <span key={k} className="rounded-full border-2 border-tg-gold px-3 py-1 text-xs font-black">{interestNames[k]}</span>)}</div>}
                   <h3 className="mt-2 font-black">{demo ? t.demo : picks.length > 1 ? t.tied : picks.length === 1 ? t.match : t.noPick}</h3>
                   {picks.length === 0 && <p className="text-sm text-tg-muted">{t.noPickDesc}</p>}
                   <ul className="mt-2 space-y-2">
-                    {picks.map((career) => <li key={career.id} className="rounded-xl border-2 border-tg-line p-3"><p className="font-black">{career.title}</p><p className="text-sm text-tg-muted">{t.prep} {TIER_NUM[careerTier(career).tier]} · {careerTier(career).tier === 'bridge' ? (lang === 'fil' ? 'Maaaring kailangan ng maikling kurso' : 'May require a short course') : careerTier(career).tier === 'ready' ? (lang === 'fil' ? 'Maaaring pagkatapos ng Grade 12' : 'May be possible after Grade 12') : (lang === 'fil' ? 'Maaaring kailangan ng karagdagang pag-aaral' : 'May require further education')}</p><Pay career={career} lang={lang} /></li>)}
+                    {picks.map((career) => <li key={career.id} className="mw-result-card"><Img src={careerIcon(career)} className="h-12 w-12 shrink-0 object-contain"/><div className="min-w-0"><p className="font-black">{career.title}</p><p className="text-sm text-tg-muted">{t.prep} {TIER_NUM[careerTier(career).tier]} · {careerTier(career).tier === 'bridge' ? (lang === 'fil' ? 'Maaaring kailangan ng maikling kurso' : 'May require a short course') : careerTier(career).tier === 'ready' ? (lang === 'fil' ? 'Maaaring pagkatapos ng Grade 12' : 'May be possible after Grade 12') : (lang === 'fil' ? 'Maaaring kailangan ng karagdagang pag-aaral' : 'May require further education')}</p><Pay career={career} lang={lang} /></div></li>)}
                   </ul>
                   <p className="mt-3 text-sm text-tg-muted">{t.note} {result && t.draft}</p>
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <button type="button" onClick={() => setWhole((v) => !v)} className={`${btnWhite} px-3 py-2 text-sm`}>{whole ? t.focus : t.full}</button>
-                    <button type="button" onClick={start} className={`${btnWhite} gap-2 px-3 py-2 text-sm`}><Img src={awiHappy} alt="" className="h-8 w-8 rounded-full object-contain" />{t.replay}</button>
-                    <Link to="/careers" onClick={() => close(false)} className={`${btnBlue} px-3 py-2 text-sm`}>{t.explorer}</Link>
-                    <Link to="/" onClick={() => close(false)} className={`${btnWhite} px-3 py-2 text-sm`}>{t.back}</Link>
+                  <div className="grid grid-cols-2 gap-2 mt-3">
+                    <Link to="/careers" onClick={() => close(false)} className={`${btnBlue} px-3 py-3 text-sm text-center`}>{t.explorer}</Link>
+                    <button type="button" onClick={() => setWhole(v=>!v)} className={`${btnWhite} px-3 py-3 text-sm`}>{whole ? t.focus : t.full}</button>
                   </div>
-                  <details className="mt-4">
+                  <details className="mt-3" open={whole || undefined}>
                     <summary className="min-h-11 cursor-pointer py-2 font-black text-tg-blue">{whole ? t.all : t.list}</summary>
                     <ul className="space-y-2">
-                      {visible.map((c) => <li key={c.id}><Link to="/careers" search={{job:c.id}} className="inline-flex min-h-11 items-center text-tg-blue underline" onClick={() => close(false)}>{c.title}</Link></li>)}
+                      {shownJobs.map((c) => <li key={c.id}><Link to="/careers" search={{job:c.id}} className="inline-flex min-h-11 items-center text-tg-blue underline" onClick={() => close(false)}>{c.title}</Link></li>)}
                     </ul>
                   </details>
                 </section>
