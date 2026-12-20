@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, useRef, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useState, useRef, type CSSProperties } from 'react';
 import { Link } from '@tanstack/react-router';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Img, careerIcon, TIER_NUM } from '@/components/tanglaw-ui';
@@ -89,7 +89,9 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
   const mapJobs = landscapeSample(ordered, 9);
   const mapCenter = center?.industry === 'sei' ? {x:35,y:35} : {x:65,y:68};
   const shownJobs = whole ? ordered : mapJobs;
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+  const setFlightVideo = useCallback((node: HTMLVideoElement | null) => { videoRef.current = node; setVideoElement(node); }, []);
   const fadingRef = useRef(false);
   const [fading, setFading] = useState(false);
   const [animateMap, setAnimateMap] = useState(false);
@@ -119,7 +121,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
   }, [open, fading, stage]);
   useEffect(() => {
     if (!flightActive || reducedMotion()) return;
-    const video = videoRef.current;
+    const video = videoElement;
     if (!video) return;
     let active = true;
     const frame = window.requestAnimationFrame(() => {
@@ -128,7 +130,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
       video.play().catch(() => { if (active) finishFlight(); });
     });
     return () => { active = false; window.cancelAnimationFrame(frame); };
-  }, [flightActive, replay]);
+  }, [flightActive, replay, videoElement]);
   useEffect(() => { if (open && stage === 3) resultRef.current?.focus({preventScroll:true}); }, [open, stage]);
   const start = () => { fadingRef.current = false; setFading(false); setAnimateMap(false); setWhole(false); setReplay((r) => r + 1); setStage(reducedMotion() ? 3 : 0); };
   const close = (value: boolean) => { setOpen(value); if (!value) { setStage(3); setAnimateMap(false); } };
@@ -165,7 +167,7 @@ export function Matanglawin({ result, lang, demo = false, autoReveal = false }: 
           <DialogDescription className="sr-only">{demo ? t.demoIntro : t.intro}</DialogDescription>
           {flightActive && (
             <div key={replay} className={`mw-video ${fading ? 'mw-video-fading' : ''}`}>
-              <video ref={videoRef} poster="/awi-flight-poster.jpg" autoPlay muted playsInline preload="none" aria-hidden="true" onEnded={finishFlight} onError={finishFlight} />
+              <video ref={setFlightVideo} poster="/awi-flight-poster.jpg" autoPlay muted playsInline preload="none" aria-hidden="true" onEnded={finishFlight} onError={finishFlight} />
               <button type="button" autoFocus onClick={finishFlight} className={`mw-skip ${btnWhite}`}>{t.skip}</button>
               <p className="mw-flight-copy" role="status">Awi · Handa na ang resulta mo!</p>
             </div>
