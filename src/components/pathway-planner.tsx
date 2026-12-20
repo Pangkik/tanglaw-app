@@ -326,7 +326,12 @@ export function PathwayPlanner() {
               <div className="min-w-0">
                 <label htmlFor="goal-job" className="mb-1 block text-xs font-black uppercase tracking-wider text-tg-muted">{t.goal}</label>
                 <select id="goal-job" value={target?.id ?? ''}
-                  onChange={(e) => { const c = CAREERS.find((x) => x.id === e.target.value); if (c) chooseGoal(c, false); else void setSearch({ job: '' }); }}
+                  onChange={(e) => {
+                    const career = CAREERS.find((x) => x.id === e.target.value);
+                    if (career) return chooseGoal(career, false);
+                    setUpdate(null);
+                    void setSearch({ job: '' });
+                  }}
                   className="min-h-11 w-full rounded-xl border-2 border-b-4 border-tg-lip bg-tg-card px-3 py-2 font-extrabold text-tg-ink focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-tg-blue/40">
                   <option value="">{t.goalPh}</option>
                   {TIERS.map((tier) => (
@@ -404,6 +409,7 @@ export function PathwayPlanner() {
                   onClick={() => {
                     routeHeading.current?.focus({ preventScroll: true });
                     routeHeading.current?.scrollIntoView({ block: 'start' });
+                    setUpdate(null);
                   }}
                 >
                   <span className="font-semibold text-tg-ink">{status}</span>
