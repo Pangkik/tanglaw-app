@@ -34,7 +34,7 @@ const T = {
     quick: 'From your shortlist', findMore: 'Find more jobs in Level 2',
     empty: 'Pick a goal job to see your route.', emptySub: 'Not sure yet? Take Level 1 or save jobs in Level 2 first.',
     takeQuiz: 'Take Level 1', explore: 'Explore jobs',
-    routeTitle: 'Your route', stepOf: (i: number, n: number) => `Step ${i} of ${n}`,
+    viewRoute: 'View updated route', routeTitle: 'Your route', stepOf: (i: number, n: number) => `Step ${i} of ${n}`,
     updated: (job: string, n: number) => `Route updated: ${n} steps to ${job}.`,
     shs: 'Grade 11 and 12', shsIn: (s: string) => `Finish Senior High in ${s}.`, shsAny: 'Finish Senior High in your strand.',
     have: 'What you already have',
@@ -73,7 +73,7 @@ const T = {
     quick: 'Mula sa shortlist mo', findMore: 'Maghanap pa ng trabaho sa Level 2',
     empty: 'Pumili ng target na trabaho para makita ang daan mo.', emptySub: 'Hindi pa sigurado? Sagutan ang Level 1 o mag-save ng trabaho sa Level 2.',
     takeQuiz: 'Sagutan ang Level 1', explore: 'Tumingin ng trabaho',
-    routeTitle: 'Ang daan mo', stepOf: (i: number, n: number) => `Hakbang ${i} sa ${n}`,
+    viewRoute: 'Tingnan ang bagong daan', routeTitle: 'Ang daan mo', stepOf: (i: number, n: number) => `Hakbang ${i} sa ${n}`,
     updated: (job: string, n: number) => `Na-update ang daan: ${n} hakbang papuntang ${job}.`,
     shs: 'Grade 11 at 12', shsIn: (s: string) => `Tapusin ang Senior High sa ${s}.`, shsAny: 'Tapusin ang Senior High sa strand mo.',
     have: 'Ano na ang meron ka',
@@ -148,7 +148,8 @@ export function PathwayPlanner() {
   const [shortlist, setShortlist] = useState<string[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [today, setToday] = useState('');
-  const [status, setStatus] = useState('');
+  const [update, setUpdate] = useState<{ job: string; mapped: boolean } | null>(null);
+  const confirmation = useRef<HTMLButtonElement>(null);
   const routeHeading = useRef<HTMLHeadingElement>(null);
   const t = T[lang];
   const ct = CAREER_TEXT[lang];
@@ -191,12 +192,18 @@ export function PathwayPlanner() {
 
   const setLang = (l: QuizLang) => { setLangState(l); saveLang(l); };
 
-  const chooseGoal = (c: Career, jump: boolean) => {
+  const chooseGoal = (c: Career, mapped: boolean) => {
+    setUpdate({ job: c.id, mapped });
     void setSearch({ job: c.id });
-    const p = buildPathway(c);
-    setStatus(t.updated(c.title, p.steps.length + p.steps.filter((s) => s.training !== 'none').length + 2));
-    if (jump) routeHeading.current?.focus({ preventScroll: true });
   };
+
+  // The selected alternative disappears. Wait for its replacement before moving focus.
+  const mappedJob = update?.mapped && update.job === target?.id ? update.job : null;
+  useEffect(() => {
+    if (!mappedJob) return;
+    confirmation.current?.focus({ preventScroll: true });
+    confirmation.current?.scrollIntoView({ block: 'nearest' });
+  }, [mappedJob]);
 
   const payText = (c: Career) => {
     const p = careerPay(c);
@@ -283,6 +290,7 @@ export function PathwayPlanner() {
     });
   }
   const n = milestones.length;
+  const status = target && update?.job === target.id ? t.updated(target.title, n) : '';
 
   return (
     <div className="min-h-screen bg-tg-bg font-tg text-tg-ink print:bg-tg-card">
@@ -355,7 +363,7 @@ export function PathwayPlanner() {
             <Link to="/careers" className="mt-3 inline-flex min-h-11 items-center rounded-lg px-1 text-sm font-extrabold text-tg-blue hover:underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-tg-blue">{t.findMore} →</Link>
           </section>
 
-          <p className="sr-only" role="status" aria-live="polite">{status}</p>
+          <p className="sr-only" role="status" aria-live="polite">{mappedJob ? null : status}</p>
 
           {!plan && (
             <div className="tg-card mt-4 p-5 text-center">
@@ -387,6 +395,21 @@ export function PathwayPlanner() {
                   <p>{t.rule}</p>
                 </div>
               </section>
+
+              {mappedJob && (
+                <button
+                  ref={confirmation}
+                  type="button"
+                  className={`${btnWhite} mt-4 w-full scroll-mt-24 scroll-mb-4 flex-col gap-1 px-4 py-3 text-sm print:hidden`}
+                  onClick={() => {
+                    routeHeading.current?.focus({ preventScroll: true });
+                    routeHeading.current?.scrollIntoView({ block: 'start' });
+                  }}
+                >
+                  <span className="font-semibold text-tg-ink">{status}</span>
+                  {t.viewRoute}
+                </button>
+              )}
 
               {others.length > 0 && (
                 <section aria-labelledby="other-h" className="tg-card mt-6 p-4 sm:p-5">
