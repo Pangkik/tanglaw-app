@@ -48,6 +48,7 @@ const action = () => Array.from(document.querySelectorAll('button')).find(
 
 async function map(label: string) {
   const button = document.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)!;
+  scroll.mockClear();
   button.focus();
   await act(async () => button.click());
   await render();
@@ -55,6 +56,7 @@ async function map(label: string) {
   expect(document.activeElement).toBe(action());
   expect(status()).toBe('');
   expect(scroll).toHaveBeenLastCalledWith({ block: 'nearest' });
+  expect(scroll.mock.contexts.at(-1)).toBe(action());
   return action()!;
 }
 
@@ -81,6 +83,7 @@ test.each([
   await act(async () => button.click());
   expect(document.activeElement?.id).toBe('route-h');
   expect(scroll).toHaveBeenLastCalledWith({ block: 'start' });
+  expect(scroll.mock.contexts.at(-1)).toBe(document.activeElement);
   expect(action()).toBeUndefined();
 });
 
