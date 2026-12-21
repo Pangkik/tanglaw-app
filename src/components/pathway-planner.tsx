@@ -274,13 +274,13 @@ export function PathwayPlanner() {
           ) : (
             <ul className="mt-2 grid gap-2">
               {plan.next.map((c) => (
-                <li key={c.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-xl border-2 border-tg-line p-2">
+                <li key={c.id} className="grid grid-cols-[auto_minmax(0,1fr)] min-[480px]:grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 rounded-xl border-2 border-tg-line p-2">
                   <Img src={careerIcon(c)} className="h-9 w-9 object-contain" />
                   <span className="min-w-0">
                     <span className="block font-black leading-tight">{c.title}</span>
-                    <span className="mt-1 inline-block"><TierBadge tier={careerTier(c).tier} label={ct.tiers[careerTier(c).tier].short} /></span>
+                    <span className="mt-1 inline-block max-w-full"><TierBadge tier={careerTier(c).tier} label={ct.tiers[careerTier(c).tier].short} /></span>
                   </span>
-                  <button type="button" onClick={() => chooseGoal(c, true)} aria-label={t.mapLbl(c.title)} className={`${btnWhite} px-3 py-2 text-xs`}>{t.mapThis}</button>
+                  <button type="button" onClick={() => chooseGoal(c, true)} aria-label={t.mapLbl(c.title)} className={`${btnWhite} col-span-full px-3 py-2 text-xs min-[480px]:col-auto`}>{t.mapThis}</button>
                 </li>
               ))}
             </ul>

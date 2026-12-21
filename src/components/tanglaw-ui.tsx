@@ -43,8 +43,8 @@ export function LangSwitch({ lang, onChange }: { lang: QuizLang; onChange: (l: Q
 
 export function TierBadge({ tier, label }: { tier: Tier; label: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-lg border-2 px-2 py-0.5 text-xs font-black ${TIER_STYLE[tier]}`}>
-      <span aria-hidden className="grid h-4 w-4 place-items-center rounded-full bg-current/0 text-[11px] leading-none ring-2 ring-current">{TIER_NUM[tier]}</span>
+    <span className={`inline-flex max-w-full items-baseline gap-1 rounded-lg border-2 px-2 py-0.5 text-xs font-black ${TIER_STYLE[tier]}`}>
+      <span aria-hidden className="shrink-0 whitespace-nowrap">{TIER_NUM[tier]} ·</span>
       {label}
     </span>
   );
