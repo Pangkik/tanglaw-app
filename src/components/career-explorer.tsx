@@ -6,7 +6,7 @@ import awiLaughing from '@/assets/awi/awi-avatar-laughing.png';
 import icKubo from '@/assets/icon-kubo.png';
 import icParol from '@/assets/icon-parol.png';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { Img, LangSwitch, MatchMeter, TIER_NUM, TierBadge, careerIcon } from '@/components/tanglaw-ui';
+import { Img, LangSwitch, MatchMeter, TIER_NUM, TierBadge, SECTOR_ICON, careerIcon } from '@/components/tanglaw-ui';
 import {
   CAREERS, INDUSTRIES, PSCI_BANDS, SECTORS, STRANDS, TIERS,
   careerPay, careerTier, filterCareers, formatPeso, isIndustry, isSortKey, isStrand, isTier,
@@ -380,7 +380,8 @@ export function CareerExplorer() {
             {SECTORS.map((s) => {
               const listed = CAREERS.some((c) => c.sector === s.id);
               return (
-                <li key={s.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-3">
+                <li key={s.id} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 py-3">
+                  <Img src={SECTOR_ICON[s.id]} className="h-10 w-10 object-contain" />
                   <div className="min-w-0">
                     <p className="flex flex-wrap items-center gap-2 text-sm font-black">
                       <span>{s.name}</span>

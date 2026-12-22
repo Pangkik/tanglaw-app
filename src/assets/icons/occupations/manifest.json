@@ -1,0 +1,918 @@
+[
+  {
+    "id": "analytics-ai",
+    "name": "Analytics & AI",
+    "description": "You find patterns in data and build tools that learn from them. Jobs include data analyst and data architect.",
+    "group": "sector",
+    "sourceLabels": [
+      "AI & Software Development (PSF-Analytics and Artificial Intelligence)"
+    ],
+    "file": "analytics-ai.png",
+    "alt": "A capiz shell window whose gold panes form rising bars",
+    "metaphor": "Capiz window panes that light up as a bar chart: data that lets you see."
+  },
+  {
+    "id": "software-development",
+    "name": "Software Development",
+    "description": "You design, build and protect the apps and websites people use. Jobs include web developer and cyber risk analyst.",
+    "group": "sector",
+    "sourceLabels": [
+      "AI & Software Development (PSF-Software Development and Security)"
+    ],
+    "file": "software-development.png",
+    "alt": "A laptop with a code symbol on its screen",
+    "metaphor": "The laptop already used for software jobs in the app."
+  },
+  {
+    "id": "electronics-semiconductors",
+    "name": "Electronics & Semiconductors",
+    "description": "You design, make and test the chips and circuits inside phones, cars and computers. Jobs include process engineer and electronics technician.",
+    "group": "sector",
+    "sourceLabels": [
+      "Semiconductor & Electronics",
+      "Electronics",
+      "Manufacturing (C261)",
+      "Manufacturing (C264)"
+    ],
+    "file": "electronics-semiconductors.png",
+    "alt": "A computer chip with gold circuit lines",
+    "metaphor": "The chip already used for semiconductor jobs in the app."
+  },
+  {
+    "id": "health-information-management",
+    "name": "Health Information Management",
+    "description": "You organize patient records so doctors, hospitals and insurers can use them. Jobs include medical coder and medical transcriptionist.",
+    "group": "sector",
+    "sourceLabels": [
+      "Health Information Management"
+    ],
+    "file": "health-information-management.png",
+    "alt": "A folder of records with a heartbeat line and a small heart",
+    "metaphor": "A patient record: the folder is the information, the heartbeat is the health."
+  },
+  {
+    "id": "game-development",
+    "name": "Game Development",
+    "description": "You create games, from the story and sound to the code. Jobs include narrative designer and game audio designer.",
+    "group": "sector",
+    "sourceLabels": [
+      "Animation & Game Development (PSF-Game Development)"
+    ],
+    "file": "game-development.png",
+    "alt": "A game controller",
+    "metaphor": "The object players hold, so the field reads at once."
+  },
+  {
+    "id": "digital-art-animation",
+    "name": "Digital Art & Animation",
+    "description": "You draw, model and animate characters and scenes for film, ads and online video. Jobs include animator and storyboard artist.",
+    "group": "sector",
+    "sourceLabels": [
+      "Digital Art Animation"
+    ],
+    "file": "digital-art-animation.png",
+    "alt": "A drawing tablet with a pen and the path of a bouncing ball",
+    "metaphor": "The bouncing ball is the first exercise in animation, drawn on the tool artists use."
+  },
+  {
+    "id": "global-in-house-centers",
+    "name": "Global In-House Centers",
+    "description": "You work in the Philippine office of a company that operates worldwide, in areas such as finance, IT or HR.",
+    "group": "sector",
+    "sourceLabels": [
+      "IT-BPM & Contact Center (PSF-Global In-House Center)"
+    ],
+    "file": "global-in-house-centers.png",
+    "alt": "An office building standing on a globe",
+    "metaphor": "One company, with its own office serving the world."
+  },
+  {
+    "id": "contact-center-bpm",
+    "name": "Contact Center & BPM",
+    "description": "You help customers by phone, chat or email, or run office tasks for other companies. Jobs include contact center agent.",
+    "group": "sector",
+    "sourceLabels": [
+      "IT-BPM & Contact Center (PSF-Contact Center and Business Process Management)"
+    ],
+    "file": "contact-center-bpm.png",
+    "alt": "A headset with a microphone",
+    "metaphor": "The headset already used for contact center jobs in the app."
+  },
+  {
+    "id": "farming",
+    "name": "Farming and livestock",
+    "description": "You grow crops or raise animals for food and income. Jobs include vegetable grower and poultry raiser.",
+    "group": "industry",
+    "sourceLabels": [
+      "Agriculture & Agro-based",
+      "Agriculture, Forestry & Fishing (A012)",
+      "Agriculture, Forestry & Fishing (A014)",
+      "Agrifood",
+      "Agriculture, Forestry & Fishing (A011)",
+      "Agriculture, Forestry & Fishing (A016)",
+      "Agriculture"
+    ],
+    "file": "farming.png",
+    "alt": "A carabao head with gold horns",
+    "metaphor": "The carabao, the farmer's partner in the field."
+  },
+  {
+    "id": "forestry",
+    "name": "Forestry",
+    "description": "You plant, protect and harvest trees. Jobs include forester and forest ranger.",
+    "group": "industry",
+    "sourceLabels": [
+      "Agriculture, Forestry & Fishing (A022)"
+    ],
+    "file": "forestry.png",
+    "alt": "A tall tree beside a gold seedling",
+    "metaphor": "A grown tree and the seedling that replaces it."
+  },
+  {
+    "id": "fishing-aquaculture",
+    "name": "Fishing and aquaculture",
+    "description": "You catch fish or raise seafood in ponds and cages. Jobs include fisher and fishpond operator.",
+    "group": "industry",
+    "sourceLabels": [
+      "Horticulture & Nursery (A032)",
+      "Agriculture, Forestry & Fishing (A031)"
+    ],
+    "file": "fishing-aquaculture.png",
+    "alt": "A blue fish in front of a gold hand net",
+    "metaphor": "A fish and the net that brings it in."
+  },
+  {
+    "id": "animal-care",
+    "name": "Animal care",
+    "description": "You treat sick animals and keep healthy ones well. Jobs include veterinarian and veterinary assistant.",
+    "group": "industry",
+    "sourceLabels": [
+      "ESCO industry code 75"
+    ],
+    "file": "animal-care.png",
+    "alt": "A paw print with a bandage on it",
+    "metaphor": "A paw that someone has patched up."
+  },
+  {
+    "id": "food-manufacturing",
+    "name": "Food and beverage making",
+    "description": "You turn crops, meat and fish into packaged food and drinks. Jobs include baker and food technologist.",
+    "group": "industry",
+    "sourceLabels": [
+      "Food Manufacturing",
+      "Manufacturing (C107)",
+      "Manufacturing (C101)",
+      "Manufacturing (C104)",
+      "Manufacturing (C106)",
+      "Manufacturing (C102)"
+    ],
+    "file": "food-manufacturing.png",
+    "alt": "A sealed food jar with a star on its label",
+    "metaphor": "A finished product, sealed and labeled."
+  },
+  {
+    "id": "garments-footwear",
+    "name": "Garments, textiles and footwear",
+    "description": "You make cloth, clothes, bags and shoes. Jobs include tailor, dressmaker and shoemaker.",
+    "group": "industry",
+    "sourceLabels": [
+      "Manufacturing (C141)",
+      "Textile & Apparel",
+      "Manufacturing (C131)"
+    ],
+    "file": "garments-footwear.png",
+    "alt": "A spool of blue thread with a needle",
+    "metaphor": "The tools behind every seam."
+  },
+  {
+    "id": "wood-furniture",
+    "name": "Woodwork and furniture",
+    "description": "You shape wood and rattan into furniture. Jobs include cabinetmaker and furniture finisher.",
+    "group": "industry",
+    "sourceLabels": [
+      "Manufacturing (C310)"
+    ],
+    "file": "wood-furniture.png",
+    "alt": "A wooden chair with a gold woven seat",
+    "metaphor": "A finished chair, the maker's best-known product."
+  },
+  {
+    "id": "publishing-printing",
+    "name": "Writing, publishing and printing",
+    "description": "You write, edit, translate or print books and news. Jobs include writer, editor and printer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Printing",
+      "Manufacturing (C181)",
+      "Plastics"
+    ],
+    "file": "publishing-printing.png",
+    "alt": "A gold pen resting on a closed book",
+    "metaphor": "The pen that writes the book."
+  },
+  {
+    "id": "chemicals-medicines",
+    "name": "Chemicals, medicines and plastics",
+    "description": "You make medicines, plastics, soaps and other chemicals. Jobs include chemist and chemical engineer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Rubber & Plastics",
+      "Biotechnology",
+      "BioPharmaceuticals Manufacturing",
+      "Chemical Manufacturing",
+      "Manufacturing (C222)",
+      "Manufacturing (C210)",
+      "Manufacturing (C221)",
+      "Professional, Scientific & Technical (M721)"
+    ],
+    "file": "chemicals-medicines.png",
+    "alt": "A round flask half full of blue liquid",
+    "metaphor": "A flask from the lab where products start."
+  },
+  {
+    "id": "metals-machinery",
+    "name": "Metalwork and machinery",
+    "description": "You shape metal or build and service machines. Jobs include machinist and industrial mechanic.",
+    "group": "industry",
+    "sourceLabels": [
+      "Fabricated Metal Products (C331)",
+      "Precision Eng",
+      "Basic Iron & Steel (C241)",
+      "Manufacturing (C259)",
+      "Precision Engineering",
+      "Manufacturing (C281)",
+      "Manufacturing (C243)",
+      "Manufacturing (C251)",
+      "Manufacturing (C332)"
+    ],
+    "file": "metals-machinery.png",
+    "alt": "A welding mask with a gold spark",
+    "metaphor": "The mask a welder wears and the spark it blocks."
+  },
+  {
+    "id": "vehicle-manufacturing",
+    "name": "Vehicle, ship and aircraft making",
+    "description": "You build cars, ships, trains and planes. Jobs include assembly technician and shipbuilder.",
+    "group": "industry",
+    "sourceLabels": [
+      "Aerospace",
+      "Marine and Offshore",
+      "General Purpose Machinery (C291)",
+      "Manufacturing (C282)",
+      "Manufacturing (C301)",
+      "Manufacturing (C303)",
+      "Manufacturing (C309)"
+    ],
+    "file": "vehicle-manufacturing.png",
+    "alt": "A gold robot arm above a blue car",
+    "metaphor": "A car on the line, under a robot arm."
+  },
+  {
+    "id": "crafts-jewelry",
+    "name": "Handicrafts, pottery and jewelry",
+    "description": "You make pottery, jewelry, toys and instruments by hand. Jobs include potter and jeweler.",
+    "group": "industry",
+    "sourceLabels": [
+      "Souvenir & Small Enterprise",
+      "Manufacturing (C239)",
+      "Other Services",
+      "Manufacturing (C321)",
+      "Manufacturing (C162)"
+    ],
+    "file": "crafts-jewelry.png",
+    "alt": "A blue clay pot with gold beads on a potter's wheel",
+    "metaphor": "A palayok taking shape on the wheel."
+  },
+  {
+    "id": "mining-oil-gas",
+    "name": "Mining, oil and gas",
+    "description": "You find minerals and fuel and bring them out of the ground. Jobs include mining engineer and geologist.",
+    "group": "industry",
+    "sourceLabels": [
+      "Oil & Gas",
+      "Manufacturing (C192)",
+      "Mining & Quarrying (B091)",
+      "Mining & Quarrying (B061)"
+    ],
+    "file": "mining-oil-gas.png",
+    "alt": "A pickaxe beside pieces of gold ore",
+    "metaphor": "A miner's tool and what it uncovers."
+  },
+  {
+    "id": "energy-electricity",
+    "name": "Energy and electrical equipment",
+    "description": "You produce power, deliver it and build electrical equipment. Jobs include power plant operator and line worker.",
+    "group": "industry",
+    "sourceLabels": [
+      "Energy and Power",
+      "Electricity, Gas, Steam & Air Conditioning (D352)",
+      "Electricity, Gas, Steam & Air Conditioning (D351)",
+      "Electricity & Gas",
+      "Electricity, Gas, Steam & Air Conditioning (D353)"
+    ],
+    "file": "energy-electricity.png",
+    "alt": "A wind turbine with gold blades beside a lightning bolt",
+    "metaphor": "Wind turned into electricity."
+  },
+  {
+    "id": "water-waste-environment",
+    "name": "Water, waste and environment",
+    "description": "You supply clean water, manage waste and prevent pollution. Jobs include water treatment operator and environmental engineer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Landscaping & Environmental",
+      "Environmental Services",
+      "Water Collection & Treatment (E360)",
+      "Carbon Services and Trading",
+      "Water Supply, Sewerage & Waste Management (E370)",
+      "Water Supply, Sewerage & Waste Management (E382)",
+      "Env Services",
+      "Water Supply, Sewerage & Waste Management (E381)",
+      "Water Supply, Sewerage & Waste Management (E383)"
+    ],
+    "file": "water-waste-environment.png",
+    "alt": "A blue water drop inside three gold recycling arrows",
+    "metaphor": "Clean water, kept in use."
+  },
+  {
+    "id": "construction",
+    "name": "Construction",
+    "description": "You build houses, roads and bridges. Jobs include mason, carpenter and site engineer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Built Environment",
+      "Building & Construction",
+      "Be",
+      "Electrical Installation (F432)",
+      "Plumbing & HVAC Installation (F433)",
+      "Construction (F439)",
+      "Building Demolition & Site Preparation (F410)",
+      "Interior Décor",
+      "Construction (F422)",
+      "Construction",
+      "Construction (F421)",
+      "Construction (F431)"
+    ],
+    "file": "construction.png",
+    "alt": "A gold hard hat resting on hollow blocks",
+    "metaphor": "What you see first on a building site."
+  },
+  {
+    "id": "architecture-engineering",
+    "name": "Architecture and engineering",
+    "description": "You design buildings, machines and systems, then test them. Jobs include architect and civil engineer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Engineering Services",
+      "Engineering Activities (M711)"
+    ],
+    "file": "architecture-engineering.png",
+    "alt": "A drawing compass standing on a blueprint",
+    "metaphor": "A plan drawn before anyone builds."
+  },
+  {
+    "id": "real-estate-rental",
+    "name": "Real estate and rental",
+    "description": "You sell, rent out or manage homes, buildings and equipment. Jobs include real estate broker and property manager.",
+    "group": "industry",
+    "sourceLabels": [
+      "Professional, Scientific & Technical (M701)",
+      "Administrative & Support Services (N771)"
+    ],
+    "file": "real-estate-rental.png",
+    "alt": "A blue key with a gold house tag",
+    "metaphor": "The key you hand to a new owner or tenant."
+  },
+  {
+    "id": "retail-wholesale",
+    "name": "Retail and wholesale",
+    "description": "You buy and sell goods in shops, markets and bulk. Jobs include store owner and buyer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Wholesale Trade",
+      "Retail",
+      "Wholesale",
+      "Digital Trade",
+      "Retail Map",
+      "Wholesale & Retail Trade (G471)",
+      "Wholesale & Retail Trade (G477)"
+    ],
+    "file": "retail-wholesale.png",
+    "alt": "A sari-sari store",
+    "metaphor": "The neighborhood sari-sari store, from the app's own icons."
+  },
+  {
+    "id": "repair-services",
+    "name": "Vehicle and appliance repair",
+    "description": "You fix cars, motorcycles, phones and appliances. Jobs include auto mechanic and appliance technician.",
+    "group": "industry",
+    "sourceLabels": [
+      "Retail Sale of ICT Equipment (G452)",
+      "Wholesale & Retail Trade (G454)",
+      "Wholesale & Retail Trade (G451)"
+    ],
+    "file": "repair-services.png",
+    "alt": "A wrench across a tire",
+    "metaphor": "A mechanic's wrench on the job."
+  },
+  {
+    "id": "land-transport",
+    "name": "Land transport",
+    "description": "You move people and goods by road and rail. Jobs include jeepney driver and train operator.",
+    "group": "industry",
+    "sourceLabels": [
+      "Public Transport",
+      "Freight Transport by Road (H491)",
+      "Land Transport",
+      "Transportation & Storage (H493)",
+      "Transportation & Storage (H492)"
+    ],
+    "file": "land-transport.png",
+    "alt": "A jeepney",
+    "metaphor": "The jeepney, from the app's own icons."
+  },
+  {
+    "id": "logistics-delivery",
+    "name": "Logistics and delivery",
+    "description": "You store, track and deliver goods. Jobs include delivery rider and warehouse supervisor.",
+    "group": "industry",
+    "sourceLabels": [
+      "Logistics",
+      "Supply Chain Logistics",
+      "Warehousing & Support (H522)",
+      "Industrial Services",
+      "Transportation",
+      "Transportation (W)"
+    ],
+    "file": "logistics-delivery.png",
+    "alt": "A parcel under a gold location pin",
+    "metaphor": "A package and the place it needs to reach."
+  },
+  {
+    "id": "maritime",
+    "name": "Shipping and seafaring",
+    "description": "You work on ships and in ports. Jobs include ship captain, marine engineer and deck crew.",
+    "group": "industry",
+    "sourceLabels": [
+      "Sea Transport",
+      "Transportation & Storage (H501)",
+      "Marine Transport",
+      "Transportation & Storage (H502)"
+    ],
+    "file": "maritime.png",
+    "alt": "A cargo ship carrying blue and gold containers",
+    "metaphor": "A cargo ship, where many Filipino seafarers work."
+  },
+  {
+    "id": "aviation",
+    "name": "Aviation",
+    "description": "You fly aircraft or keep flights safe and on time. Jobs include pilot, flight attendant and air traffic controller.",
+    "group": "industry",
+    "sourceLabels": [
+      "Air Transport",
+      "Transportation & Storage (H512)"
+    ],
+    "file": "aviation.png",
+    "alt": "A blue passenger plane with gold wings",
+    "metaphor": "A passenger plane taking off."
+  },
+  {
+    "id": "tourism-hotels-events",
+    "name": "Tourism, hotels and events",
+    "description": "You host travelers and organize trips and events. Jobs include tour guide and hotel receptionist.",
+    "group": "industry",
+    "sourceLabels": [
+      "Tourism",
+      "Hotel and Accommodation Services",
+      "Travel Agency & Tour Operator (N791)",
+      "Accommodation & Food Service (I551)",
+      "Real Estate"
+    ],
+    "file": "tourism-hotels-events.png",
+    "alt": "A blue suitcase with a gold palm tree",
+    "metaphor": "A packed bag and a beach to visit."
+  },
+  {
+    "id": "restaurants-food-service",
+    "name": "Restaurants and food service",
+    "description": "You cook and serve meals and drinks. Jobs include chef, waiter and barista.",
+    "group": "industry",
+    "sourceLabels": [
+      "Food Services",
+      "Accommodation & Food Service (I561)",
+      "Food Services Alt",
+      "Accommodation & Food Service (I563)"
+    ],
+    "file": "restaurants-food-service.png",
+    "alt": "A steaming bowl of soup between a spoon and a fork",
+    "metaphor": "A hot meal, ready to serve."
+  },
+  {
+    "id": "beauty-wellness",
+    "name": "Beauty and personal care",
+    "description": "You care for people's hair, skin and well-being. Jobs include hairdresser, barber and massage therapist.",
+    "group": "industry",
+    "sourceLabels": [
+      "Other Service Activities (S960)"
+    ],
+    "file": "beauty-wellness.png",
+    "alt": "Blue scissors over a gold comb",
+    "metaphor": "The tools on a salon table."
+  },
+  {
+    "id": "sports-recreation",
+    "name": "Sports and recreation",
+    "description": "You coach, play or run games and leisure activities. Jobs include coach, athlete and fitness trainer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Arts, Entertainment & Recreation (R931)"
+    ],
+    "file": "sports-recreation.png",
+    "alt": "A basketball with a blue whistle",
+    "metaphor": "The country's favorite game and the coach's whistle."
+  },
+  {
+    "id": "cleaning-grounds",
+    "name": "Cleaning, household and grounds care",
+    "description": "You keep homes, buildings and gardens clean and safe. Jobs include housekeeper and gardener.",
+    "group": "industry",
+    "sourceLabels": [
+      "Landscape",
+      "Administrative & Support Services (N813)",
+      "Administrative & Support Services (N811)"
+    ],
+    "file": "cleaning-grounds.png",
+    "alt": "A pail of suds beside a soft broom",
+    "metaphor": "A walis tambo and a pail, found in most homes."
+  },
+  {
+    "id": "it-services-cybersecurity",
+    "name": "IT services and cybersecurity",
+    "description": "You run networks and computer systems and protect them from attacks. Jobs include network administrator and security analyst.",
+    "group": "industry",
+    "sourceLabels": [
+      "Ict",
+      "Infocomm Technology",
+      "Information & Communication (J620)",
+      "Information & Communication (J619)"
+    ],
+    "file": "it-services-cybersecurity.png",
+    "alt": "A stack of servers with a gold padlock",
+    "metaphor": "Servers, locked against attackers."
+  },
+  {
+    "id": "telecommunications",
+    "name": "Telecommunications",
+    "description": "You keep phone, internet and radio signals working. Jobs include network engineer and cable technician.",
+    "group": "industry",
+    "sourceLabels": [
+      "ESCO industry code 61"
+    ],
+    "file": "telecommunications.png",
+    "alt": "A cell tower sending gold signals",
+    "metaphor": "The tower that carries your calls and data."
+  },
+  {
+    "id": "film-tv-music",
+    "name": "Film, TV, radio and music",
+    "description": "You produce shows, films, broadcasts and recordings. Jobs include film director, sound engineer and broadcaster.",
+    "group": "industry",
+    "sourceLabels": [
+      "Media 2025",
+      "Information & Communication (J591)"
+    ],
+    "file": "film-tv-music.png",
+    "alt": "A film clapperboard with gold stripes",
+    "metaphor": "The clap that starts a scene."
+  },
+  {
+    "id": "finance-insurance",
+    "name": "Banking, finance and insurance",
+    "description": "You help people and companies save, borrow, invest and prepare for risk. Jobs include bank teller and financial analyst.",
+    "group": "industry",
+    "sourceLabels": [
+      "Financial Services",
+      "Financial & Insurance (K661)",
+      "Financial & Insurance (K641)",
+      "Financial & Insurance (K651)",
+      "Financial & Insurance (K642)"
+    ],
+    "file": "finance-insurance.png",
+    "alt": "A blue piggy bank with a gold coin",
+    "metaphor": "An alkansya, a first lesson in saving."
+  },
+  {
+    "id": "accounting-tax",
+    "name": "Accounting and tax",
+    "description": "You record and check money, budgets and taxes. Jobs include accountant and bookkeeper.",
+    "group": "industry",
+    "sourceLabels": [
+      "Accountancy",
+      "Accountancy Map"
+    ],
+    "file": "accounting-tax.png",
+    "alt": "A calculator beside a ledger page",
+    "metaphor": "The two tools that keep the books right."
+  },
+  {
+    "id": "law",
+    "name": "Law",
+    "description": "You advise people on the law and speak for them in court. Jobs include lawyer and paralegal.",
+    "group": "industry",
+    "sourceLabels": [
+      "Intellectual Property",
+      "Legal Services"
+    ],
+    "file": "law.png",
+    "alt": "A balance scale with gold pans",
+    "metaphor": "Both sides weighed before a decision."
+  },
+  {
+    "id": "business-hr",
+    "name": "Business management and HR",
+    "description": "You run an organization, hire its people or support its office. Jobs include business consultant and HR officer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Business Development",
+      "Human Capital Development",
+      "Trade Associations and Chambers",
+      "Human Resource",
+      "Administrative & Support Services (N781)",
+      "Administrative & Support Services (N821)"
+    ],
+    "file": "business-hr.png",
+    "alt": "A blue briefcase with a gold clasp",
+    "metaphor": "The classic business bag."
+  },
+  {
+    "id": "marketing-advertising",
+    "name": "Marketing and advertising",
+    "description": "You study customers and promote products and ideas. Jobs include marketing officer and social media manager.",
+    "group": "industry",
+    "sourceLabels": [
+      "Professional, Scientific & Technical (M731)"
+    ],
+    "file": "marketing-advertising.png",
+    "alt": "A megaphone with gold sound waves",
+    "metaphor": "A message sent out loud."
+  },
+  {
+    "id": "design-photography",
+    "name": "Design and photography",
+    "description": "You design products, spaces and images, or take photos. Jobs include graphic designer and photographer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Design",
+      "Professional, Scientific & Technical (M741)"
+    ],
+    "file": "design-photography.png",
+    "alt": "A fan of color swatches",
+    "metaphor": "The colors a designer chooses from."
+  },
+  {
+    "id": "science-research",
+    "name": "Science and research",
+    "description": "You study nature and society to find new answers. Jobs include biologist, statistician and research assistant.",
+    "group": "industry",
+    "sourceLabels": [
+      "Professional, Scientific & Technical (M722)"
+    ],
+    "file": "science-research.png",
+    "alt": "A blue microscope with gold parts",
+    "metaphor": "A closer look at the evidence."
+  },
+  {
+    "id": "healthcare",
+    "name": "Health care",
+    "description": "You diagnose, treat and care for patients. Jobs include nurse, doctor and medical technologist.",
+    "group": "industry",
+    "sourceLabels": [
+      "Healthcare",
+      "Medical & Pharmaceuticals",
+      "Health & Social Work (Q869)",
+      "Health & Social Work (Q861)",
+      "Health & Social Work (Q862)"
+    ],
+    "file": "healthcare.png",
+    "alt": "A stethoscope shaped like a heart around a red cross",
+    "metaphor": "Care you can hear in a heartbeat."
+  },
+  {
+    "id": "social-community",
+    "name": "Social work and community service",
+    "description": "You support families, elders, children and communities. Jobs include social worker and community organizer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Social Service",
+      "Community Care",
+      "Health & Social Work (Q881)",
+      "Health & Social Work (Q889)",
+      "Health & Social Work (Q879)",
+      "Other Service Activities (S941)"
+    ],
+    "file": "social-community.png",
+    "alt": "Two figures carrying a small house on poles",
+    "metaphor": "Bayanihan: neighbors moving a house together."
+  },
+  {
+    "id": "education",
+    "name": "Education and training",
+    "description": "You teach and coach learners of all ages. Jobs include teacher, tutor and technical trainer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Early Childhood",
+      "Arts Education",
+      "Training and Adult Education",
+      "Pre-primary & Primary Education (P854)",
+      "Education (P853)",
+      "Activities of Households as Employers (T982)",
+      "Education (P851)",
+      "Education (P855)"
+    ],
+    "file": "education.png",
+    "alt": "A blue board with shapes drawn in chalk",
+    "metaphor": "The board at the front of the classroom."
+  },
+  {
+    "id": "government",
+    "name": "Government and public service",
+    "description": "You carry out public programs and serve citizens. Jobs include city planner and customs officer.",
+    "group": "industry",
+    "sourceLabels": [
+      "Public Administration (O841)"
+    ],
+    "file": "government.png",
+    "alt": "A plain hall with gold columns",
+    "metaphor": "A public hall, with no seal or real building."
+  },
+  {
+    "id": "public-safety-security",
+    "name": "Public safety and security",
+    "description": "You protect people from crime, fire and disaster. Jobs include police officer, firefighter and security guard.",
+    "group": "industry",
+    "sourceLabels": [
+      "Justice & Public Order (O842)",
+      "Defence & Security",
+      "Security",
+      "Administrative & Support Services (N801)"
+    ],
+    "file": "public-safety-security.png",
+    "alt": "A blue emergency light on a gold base",
+    "metaphor": "The light that says help has arrived."
+  },
+  {
+    "id": "arts-performance",
+    "name": "Visual and performing arts",
+    "description": "You act, dance, sing, compose or make art. Jobs include actor, musician and painter.",
+    "group": "industry",
+    "sourceLabels": [
+      "Creative & Entertainment (R900)",
+      "Arts"
+    ],
+    "file": "arts-performance.png",
+    "alt": "A smiling blue mask in front of a sad gold mask",
+    "metaphor": "The two faces of theater."
+  },
+  {
+    "id": "museums-libraries",
+    "name": "Museums, libraries and heritage",
+    "description": "You care for books, collections and heritage sites. Jobs include librarian and museum curator.",
+    "group": "industry",
+    "sourceLabels": [
+      "Arts, Entertainment & Recreation (R910)"
+    ],
+    "file": "museums-libraries.png",
+    "alt": "A shelf of books beside a gold jar",
+    "metaphor": "Books and artifacts, kept for the next visitor."
+  },
+  {
+    "id": "armed-forces",
+    "name": "Military",
+    "officialName": "Armed forces occupations",
+    "description": "You serve in the Army, Navy, Air Force or Marines as an officer or enlisted member.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Armed forces occupations"
+    ],
+    "file": "armed-forces.png",
+    "alt": "A shield with two chevrons",
+    "metaphor": "Protection and rank, with no real insignia or seal."
+  },
+  {
+    "id": "managers",
+    "name": "Managers",
+    "officialName": "Managers",
+    "description": "You lead a team, set its goals and manage its budget. Jobs include store manager and school principal.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Managers"
+    ],
+    "file": "managers.png",
+    "alt": "One large gold figure standing behind three smaller blue figures",
+    "metaphor": "A leader with a team."
+  },
+  {
+    "id": "professionals",
+    "name": "Professionals",
+    "officialName": "Professionals",
+    "description": "You use what you studied in college to solve problems and advise people. Jobs include teacher, nurse and engineer.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Professionals"
+    ],
+    "file": "professionals.png",
+    "alt": "A graduation cap",
+    "metaphor": "Jobs in this group usually need a degree."
+  },
+  {
+    "id": "technicians-associate-professionals",
+    "name": "Technicians",
+    "officialName": "Technicians and associate professionals",
+    "description": "You test, measure and fix things, or assist experts such as engineers and doctors. Jobs include electronics technician and pharmacy technician.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Technicians and associate professionals"
+    ],
+    "file": "technicians-associate-professionals.png",
+    "alt": "An electrical meter with two test leads",
+    "metaphor": "A tool for testing and measuring, which is what technicians do."
+  },
+  {
+    "id": "clerical-support",
+    "name": "Office support",
+    "officialName": "Clerical support workers",
+    "description": "You keep records, process forms and answer questions. Jobs include receptionist and data encoder.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Clerical support workers"
+    ],
+    "file": "clerical-support.png",
+    "alt": "A rubber stamp above a checked form",
+    "metaphor": "Processing and approving paperwork."
+  },
+  {
+    "id": "service-sales",
+    "name": "Service and sales",
+    "officialName": "Service and sales workers",
+    "description": "You serve, sell to or look after people. Jobs include cook, hairdresser and sales assistant.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Service and sales workers"
+    ],
+    "file": "service-sales.png",
+    "alt": "A woven market basket filled with fruit and vegetables",
+    "metaphor": "The bayong carried to every Philippine market."
+  },
+  {
+    "id": "agriculture-forestry-fishery",
+    "name": "Farming, fishing and forestry",
+    "officialName": "Skilled agricultural, forestry and fishery workers",
+    "description": "You grow crops, raise animals, catch fish or care for forests. Jobs include rice farmer and fisher.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Skilled agricultural, forestry and fishery workers"
+    ],
+    "file": "agriculture-forestry-fishery.png",
+    "alt": "A stalk of rice on a round woven tray",
+    "metaphor": "Palay on a bilao, the harvest most Filipinos know."
+  },
+  {
+    "id": "craft-trades",
+    "name": "Skilled trades",
+    "officialName": "Craft and related trades workers",
+    "description": "You build, install and repair things with your hands and tools. Jobs include electrician, carpenter and welder.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Craft and related trades workers"
+    ],
+    "file": "craft-trades.png",
+    "alt": "A hammer and a nail in a block of wood",
+    "metaphor": "Making things by hand with tools."
+  },
+  {
+    "id": "machine-operators-assemblers",
+    "name": "Drivers and machine operators",
+    "officialName": "Plant and machine operators, and assemblers",
+    "description": "You drive vehicles, run machines or put products together. Jobs include bus driver and sewing machine operator.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Plant and machine operators, and assemblers"
+    ],
+    "file": "machine-operators-assemblers.png",
+    "alt": "A backhoe with its arm raised",
+    "metaphor": "A machine learners see on road and building sites."
+  },
+  {
+    "id": "elementary-occupations",
+    "name": "Helpers and laborers",
+    "officialName": "Elementary occupations",
+    "description": "You clean, pack, carry and help keep a workplace running. Jobs include grocery bagger, cleaner and construction laborer.",
+    "group": "type-of-work",
+    "sourceLabels": [
+      "Elementary occupations"
+    ],
+    "file": "elementary-occupations.png",
+    "alt": "A paper grocery bag with a box and a can being packed into it",
+    "metaphor": "A bagger at work: packing goods for a customer."
+  }
+]

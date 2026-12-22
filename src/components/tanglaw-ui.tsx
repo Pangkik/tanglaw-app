@@ -5,7 +5,12 @@ import icLaptop from '@/assets/icon-laptop.png';
 import icTools from '@/assets/icon-tools.png';
 import icClipboard from '@/assets/icon-clipboard.png';
 import icMagnifier from '@/assets/icon-magnifier.png';
-import type { Career, MatchLevel, Tier } from '@/lib/careers';
+import icAnalytics from '@/assets/icons/occupations/analytics-ai.png';
+import icDigitalArt from '@/assets/icons/occupations/digital-art-animation.png';
+import icGame from '@/assets/icons/occupations/game-development.png';
+import icGic from '@/assets/icons/occupations/global-in-house-centers.png';
+import icHealthInfo from '@/assets/icons/occupations/health-information-management.png';
+import type { Career, MatchLevel, SectorId, Tier } from '@/lib/careers';
 import type { QuizLang } from '@/lib/riasec';
 
 export const TIER_STYLE: Record<Tier, string> = {
@@ -16,13 +21,17 @@ export const TIER_STYLE: Record<Tier, string> = {
 export const TIER_NUM: Record<Tier, number> = { ready: 1, bridge: 2, post: 3 };
 export const MATCH_BARS: Record<MatchLevel, number> = { strong: 3, good: 2, some: 1, low: 0 };
 
+export const SECTOR_ICON: Record<SectorId, string> = {
+  analytics: icAnalytics, software: icLaptop, sei: icChip, 'health-info': icHealthInfo,
+  game: icGame, 'digital-art': icDigitalArt, gic: icGic, bpm: icHeadset,
+};
+
 export function careerIcon(c: Career): string {
   if (c.id === 'data-encoder') return icClipboard;
   if (c.id === 'it-support-specialist') return icTools;
-  if (c.sector === 'bpm') return icHeadset;
   if (c.id.includes('research')) return icMagnifier;
   if (c.id === 'supply-chain-production-manager') return icClipboard;
-  if (c.industry === 'sei') return icChip;
+  if (c.sector) return SECTOR_ICON[c.sector];
   return icLaptop;
 }
 
